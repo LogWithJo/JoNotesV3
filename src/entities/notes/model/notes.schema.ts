@@ -24,16 +24,16 @@ export const noteIdSchema = z
   .min(1, 'Note ID must be at least 1');
 
 export const notesSchemaArray = z.array(noteSchema);
-const pageNumber = z.number().int().positive();
+const PAGE_NUMBER_SCHEMA = z.number().int().positive();
 
-const pageLimit = z.number().int().min(1).max(50);
+const PAGE_LIMIT_SCHEMA = z.number().int().min(1).max(50);
 
 export const offsetNotesSchema = z
   .object({
     items: notesSchemaArray,
     total: z.number().int().nonnegative(),
-    page: pageNumber,
-    limit: pageLimit,
+    page: PAGE_NUMBER_SCHEMA,
+    limit: PAGE_LIMIT_SCHEMA,
     totalPages: z.number().int().nonnegative(), // 0 when total is 0
   })
   .refine(

@@ -7,7 +7,7 @@ import {
 type CacheEntry = [readonly unknown[], unknown];
 
 type MapNotesResult = {
-  data: unknown;
+  mappedCache: unknown;
   snapshot: CacheEntry | null;
 };
 
@@ -17,7 +17,7 @@ export const mapNotesCache = (
   transform: (items: Note[]) => Note[],
 ): MapNotesResult => {
   const [queryKey, rawData] = cache;
-  if (!rawData) return { data: rawData, snapshot: null };
+  if (!rawData) return { mappedCache: rawData, snapshot: null };
 
   // 1. Infinite / cursor cache
   const cursorParse = cursorCacheSchema.safeParse(rawData);
@@ -25,7 +25,7 @@ export const mapNotesCache = (
     const hasNote = cursorParse.data.pages.some((page) =>
       page.items.some((note) => note.id === noteId),
     );
-    if (!hasNote) return { data: rawData, snapshot: null };
+    if (!hasNote) return { mappedCache: rawData, snapshot: null };
 
     const pages = cursorParse.data.pages.map((page) => ({
       ...page,
@@ -33,7 +33,7 @@ export const mapNotesCache = (
     }));
 
     return {
-      data: { ...cursorParse.data, pages },
+      mappedCache: { ...cursorParse.data, pages },
       snapshot: [queryKey, rawData],
     };
   }
@@ -42,10 +42,10 @@ export const mapNotesCache = (
   const offsetParse = offsetNotesSchema.safeParse(rawData);
   if (offsetParse.success) {
     const hasNote = offsetParse.data.items.some((note) => note.id === noteId);
-    if (!hasNote) return { data: rawData, snapshot: null };
+    if (!hasNote) return { mappedCache: rawData, snapshot: null };
 
     return {
-      data: {
+      mappedCache: {
         ...offsetParse.data,
         items: transform(offsetParse.data.items),
       },
@@ -53,5 +53,5 @@ export const mapNotesCache = (
     };
   }
 
-  return { data: rawData, snapshot: null };
+  return { mappedCache: rawData, snapshot: null };
 };

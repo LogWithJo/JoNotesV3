@@ -3,16 +3,16 @@ import { addNote } from './add-note.api';
 import { notesKeys } from '../../../entities/notes';
 
 export const useAddNote = () => {
-  const qc = useQueryClient();
+  const queryClient = useQueryClient();
   return useMutation({
     onMutate: async () => {
-      await qc.cancelQueries({ queryKey: notesKeys.lists() });
+      await queryClient.cancelQueries({ queryKey: notesKeys.lists() });
     },
     mutationFn: addNote,
-    onSettled: (data) => {
-      qc.invalidateQueries({ queryKey: notesKeys.lists() });
-      if (!data?.id) return;
-      qc.invalidateQueries({ queryKey: notesKeys.detail(data.id) });
+    onSettled: (createdNote) => {
+      queryClient.invalidateQueries({ queryKey: notesKeys.lists() });
+      if (!createdNote?.id) return;
+      queryClient.invalidateQueries({ queryKey: notesKeys.detail(createdNote.id) });
     },
   });
 };

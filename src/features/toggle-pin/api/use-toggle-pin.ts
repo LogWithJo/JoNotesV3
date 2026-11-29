@@ -1,28 +1,36 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { notesKeys, type Note, type NoteId } from '../../../entities/notes';
+import {
+  mapNotesCache,
+  notesKeys,
+  type Note,
+  type NoteId,
+} from '../../../entities/notes';
 import { togglePin } from './toggle-pin.api';
-import { mapNotesCache } from '../../../entities/notes/api/map-notes-cache';
 
 export const useTogglePin = () => {
-  const qc = useQueryClient();
+  const queryClient = useQueryClient();
   return useMutation({
     onMutate: async (noteId) => {
-      await qc.cancelQueries({ queryKey: notesKeys.lists() });
-      const oldData: [readonly unknown[], unknown][] = qc.getQueriesData({
+      await queryClient.cancelQueries({ queryKey: notesKeys.lists() });
+      const cachedQueries: [readonly unknown[], unknown][] = queryClient.getQueriesData({
         queryKey: notesKeys.lists(),
       });
       const snapshots: [readonly unknown[], unknown][] = [];
-      const togglePin: (items: Note[]) => Note[] = (items) =>
+      const toggleNotePin: (items: Note[]) => Note[] = (items) =>
         items.map((note) =>
           note.id === noteId ? { ...note, isPin: !note.isPin } : note,
         );
 
-      for (const entry of oldData) {
-        const { data, snapshot } = mapNotesCache(noteId, entry, togglePin);
+      for (const cachedQuery of cachedQueries) {
+        const { mappedCache, snapshot } = mapNotesCache(
+          noteId,
+          cachedQuery,
+          toggleNotePin,
+        );
 
         if (snapshot) {
           snapshots.push(snapshot);
-          qc.setQueryData(entry[0], data);
+          queryClient.setQueryData(cachedQuery[0], mappedCache);
         }
       }
       return { snapshots };
@@ -31,12 +39,12 @@ export const useTogglePin = () => {
     onError: (_err, _var, context) => {
       if (!context?.snapshots) return;
       context?.snapshots.forEach(([queryKey, previousData]) => {
-        qc.setQueryData(queryKey, previousData);
+        queryClient.setQueryData(queryKey, previousData);
       });
     },
     onSuccess: (_, noteId) => {
-      qc.invalidateQueries({ queryKey: notesKeys.lists() });
-      qc.invalidateQueries({
+      queryClient.invalidateQueries({ queryKey: notesKeys.lists() });
+      queryClient.invalidateQueries({
         queryKey: notesKeys.detail(noteId),
       });
     },

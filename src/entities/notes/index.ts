@@ -1,5 +1,6 @@
 export { fetchOffsetNotes, useInfiniteNotes } from './api/use-notes';
 export { notesKeys } from './api/keys';
+export { mapNotesCache } from './api/map-notes-cache';
 export {
   noteSchema,
   notesSchemaArray,
@@ -7,6 +8,7 @@ export {
   notesFilterSchema,
   offsetNotesSchema,
   cursorNotesSchema,
+  cursorCacheSchema,
   offsetPageRequestSchema,
   cursorPageRequestSchema,
   type NoteId,
@@ -14,6 +16,7 @@ export {
   type NotesFilters,
   type OffsetNotes,
   type CursorNotes,
+  type CursorCache,
   type OffsetPageRequest,
   type CursorPageRequest,
 } from './model/notes.schema';

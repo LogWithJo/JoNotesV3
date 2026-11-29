@@ -1,7 +1,7 @@
-const rawBaseUrl = import.meta.env.VITE_API_BASE_URL || '';
+const rawApiBaseUrl = import.meta.env.VITE_API_BASE_URL || '';
 
 export const apiConfig = {
-  baseUrl: rawBaseUrl.replace(/\/+$/, ''),
+  baseUrl: rawApiBaseUrl.replace(/\/+$/, ''),
   timeout: 10000,
   headers: {
     'Content-Type': 'application/json',

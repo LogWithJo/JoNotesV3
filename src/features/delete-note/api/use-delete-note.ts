@@ -1,26 +1,32 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { notesKeys } from '../../../entities/notes';
+import {
+  mapNotesCache,
+  notesKeys,
+  type Note,
+} from '../../../entities/notes';
 import { deleteNote } from './delete-note.api';
-import { type Note } from '../../../entities/notes/model/notes.schema';
-import { mapNotesCache } from '../../../entities/notes/api/map-notes-cache';
 
 export const useDeleteNote = () => {
-  const qc = useQueryClient();
+  const queryClient = useQueryClient();
   return useMutation({
     onMutate: async (noteId) => {
-      await qc.cancelQueries({ queryKey: notesKeys.lists() });
-      const oldData: [readonly unknown[], unknown][] = qc.getQueriesData({
+      await queryClient.cancelQueries({ queryKey: notesKeys.lists() });
+      const cachedQueries: [readonly unknown[], unknown][] = queryClient.getQueriesData({
         queryKey: notesKeys.lists(),
       });
       const snapshots: [readonly unknown[], unknown][] = [];
-      const deleteNote: (items: Note[]) => Note[] = (items) =>
+      const removeNote: (items: Note[]) => Note[] = (items) =>
         items.filter((note) => note.id !== noteId);
-      for (const entry of oldData) {
-        const { data, snapshot } = mapNotesCache(noteId, entry, deleteNote);
+      for (const cachedQuery of cachedQueries) {
+        const { mappedCache, snapshot } = mapNotesCache(
+          noteId,
+          cachedQuery,
+          removeNote,
+        );
 
         if (snapshot) {
           snapshots.push(snapshot);
-          qc.setQueryData(entry[0], data);
+          queryClient.setQueryData(cachedQuery[0], mappedCache);
         }
       }
       return { snapshots };
@@ -30,12 +36,12 @@ export const useDeleteNote = () => {
       if (!context?.snapshots) return;
       context?.snapshots.forEach((snapshot) => {
         if (!snapshot) return;
-        qc.setQueryData(snapshot[0], snapshot[1]);
+        queryClient.setQueryData(snapshot[0], snapshot[1]);
       });
     },
     onSuccess: (_, noteId) => {
-      qc.invalidateQueries({ queryKey: notesKeys.lists() });
-      qc.removeQueries({ queryKey: notesKeys.detail(noteId) });
+      queryClient.invalidateQueries({ queryKey: notesKeys.lists() });
+      queryClient.removeQueries({ queryKey: notesKeys.detail(noteId) });
     },
   });
 };

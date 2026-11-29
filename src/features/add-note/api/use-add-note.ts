@@ -1,13 +1,18 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { addNote } from './add-note.api';
 import { notesKeys } from '../../../entities/notes';
-import type { AddNoteInput } from '../model/add-note.schema';
 
 export const useAddNote = () => {
-  const queryClient = useQueryClient();
+  const qc = useQueryClient();
   return useMutation({
-    mutationFn: (noteInput: AddNoteInput) => addNote(noteInput),
-    onSuccess: () =>
-      queryClient.invalidateQueries({ queryKey: notesKeys.lists() }),
+    onMutate: async () => {
+      await qc.cancelQueries({ queryKey: notesKeys.lists() });
+    },
+    mutationFn: addNote,
+    onSettled: (data) => {
+      qc.invalidateQueries({ queryKey: notesKeys.lists() });
+      if (!data?.id) return;
+      qc.invalidateQueries({ queryKey: notesKeys.detail(data.id) });
+    },
   });
 };

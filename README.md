@@ -102,7 +102,7 @@ Variables prefixed with `VITE_` are exposed to browser code. Do not place secret
 │   │   └── providers/          # TanStack Query provider and client
 │   ├── entities/
 │   │   ├── notes/
-│   │   │   ├── api/            # Note queries and query keys
+│   │   │   ├── api/            # Note queries, query keys, and cache mapping
 │   │   │   └── model/          # Note schemas and types
 │   │   └── user/
 │   │       ├── api/            # Current-user query
@@ -155,7 +155,7 @@ The source is organized by application layer and feature. Feature-specific API o
 ## State Management and Data Fetching
 
 - React `useState` holds form values and the client-side authentication flag. The flag is persisted in browser local storage under `isAuth`.
-- TanStack Query loads the current user and notes. The notes query accepts category, search, and sort filters; changes are applied after a one-second debounce, and previous results stay visible while updated results are fetched. Notes can be browsed with cursor pagination or offset pagination with 4 items per page, and nearby offset pages are prefetched on hover. Note details are prefetched when a note is hovered or focused and loaded when it is selected. Successful note mutations invalidate note-list and affected detail queries; successful login and logout invalidate the current-user query.
+- TanStack Query loads the current user and notes. The notes query accepts category, search, and sort filters; changes are applied after a one-second debounce, and previous results stay visible while updated results are fetched. Notes can be browsed with cursor pagination or offset pagination with 4 items per page, and nearby offset pages are prefetched on hover. Note details are prefetched when a note is hovered or focused and loaded when it is selected. Delete and pin mutations update cached cursor and offset lists optimistically and restore snapshots on failure; successful note mutations invalidate note-list and affected detail queries, and successful login refreshes note lists while login and logout invalidate the current-user query.
 - The note query-key structure is documented in [the query-key reference](notes/api/query-keys.md).
 - The shared Axios client uses `VITE_API_BASE_URL`, JSON headers, a 10-second timeout, and credentialed requests. The authentication flow relies on the API's cookie handling.
 - Zod schemas validate API responses and mutation inputs. The query client retries failed queries twice by default.

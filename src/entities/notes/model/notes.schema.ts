@@ -39,10 +39,20 @@ export const offsetNotesSchema = z
   .refine(
     (offsetResponse) => offsetResponse.items.length <= offsetResponse.limit,
     {
-    message: 'items length cannot exceed limit',
-    path: ['items'],
+      message: 'items length cannot exceed limit',
+      path: ['items'],
     },
   );
+
+export const cursorCacheSchema = z.object({
+  pages: z.array(
+    z.object({
+      items: noteSchema.array(),
+      nextCursor: z.string().nullable(),
+    }),
+  ),
+  pageParams: z.string().nullable().array(),
+});
 
 export const cursorNotesSchema = z.object({
   items: notesSchemaArray,
@@ -60,9 +70,11 @@ export const cursorPageRequestSchema = z.object({
 });
 
 export type OffsetNotes = z.infer<typeof offsetNotesSchema>;
+export type CursorCache = z.infer<typeof cursorCacheSchema>;
 export type CursorNotes = z.infer<typeof cursorNotesSchema>;
 export type OffsetPageRequest = z.infer<typeof offsetPageRequestSchema>;
 export type CursorPageRequest = z.infer<typeof cursorPageRequestSchema>;
 export type NoteId = z.infer<typeof noteIdSchema>;
 export type Note = z.infer<typeof noteSchema>;
 export type NotesFilters = z.infer<typeof notesFilterSchema>;
+export type NoteCache = CursorCache | OffsetNotes;

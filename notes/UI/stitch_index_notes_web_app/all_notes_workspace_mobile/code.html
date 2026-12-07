@@ -1,0 +1,272 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All notes — Notes</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'cat-indigo': '#3249D6',
+        'cat-teal': '#1B7F86',
+        'cat-plum': '#8A3A9C',
+        'cat-rust': '#B4532A',
+        'cat-olive': '#5E7A1E',
+        'cat-slate': '#4B5A78',
+        'light-canvas': '#F4F6FA',
+        'light-surface-inset': '#E9EDF4',
+        'light-surface': '#FFFFFF',
+        'light-surface-raised': '#FFFFFF',
+        'light-on-surface': '#1A2133',
+        'light-on-surface-muted': '#5A6479',
+        'light-primary': '#3249D6',
+        'light-primary-hover': '#2639B3',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#E5A91A',
+        'light-amber-text': '#7A5200',
+        'light-border': '#D8DEE9',
+        'light-border-strong': '#B5BFD1',
+        'light-success': '#1E7F54',
+        'light-success-bg': '#E3F4EB',
+        'light-warning': '#A86400',
+        'light-warning-bg': '#FBEFD9',
+        'light-error': '#C23A3A',
+        'light-error-bg': '#FBE7E7',
+        'light-focus-ring': '#3249D6',
+        'dark-canvas': '#121827',
+        'dark-surface-inset': '#0D1220',
+        'dark-surface': '#1A2236',
+        'dark-surface-raised': '#222C45',
+        'dark-on-surface': '#E8ECF6',
+        'dark-on-surface-muted': '#98A2B8',
+        'dark-primary': '#9AAAFF',
+        'dark-primary-hover': '#B3BFFF',
+        'dark-on-primary': '#121827',
+        'dark-secondary': '#F2B84B',
+        'dark-amber-text': '#F2B84B',
+        'dark-border': '#2B3550',
+        'dark-border-strong': '#40507A',
+        'dark-success': '#4CC38A',
+        'dark-success-bg': '#16352A',
+        'dark-warning': '#F2A93B',
+        'dark-warning-bg': '#3A2C12',
+        'dark-error': '#F27878',
+        'dark-error-bg': '#3D1D24',
+        'dark-focus-ring': '#9AAAFF',
+      },
+      borderRadius: {
+        'DEFAULT': '8px',
+        'card': '10px',
+        'modal': '16px',
+        'sheet': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'space-1': '4px',
+        'space-2': '8px',
+        'space-3': '12px',
+        'space-4': '16px',
+        'space-6': '24px',
+        'space-8': '32px',
+        'space-12': '48px',
+        'space-16': '64px',
+      },
+      fontFamily: {
+        'display': ['"Newsreader"', 'sans-serif'],
+        'title': ['"Newsreader"', 'sans-serif'],
+        'headline': ['"Newsreader"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-0.025em', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'section-title': ['40px', { lineHeight: '48px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'section-title-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'note-title': ['30px', { lineHeight: '38px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'note-body': ['18px', { lineHeight: '30px', fontWeight: '400' }],
+        'body-lg': ['18px', { lineHeight: '28px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;family=Newsreader:opsz,wght@6..72,400;6..72,600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-canvas dark:bg-dark-canvas text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- 56px Top Bar -->
+    <header class="sticky top-0 z-20 h-14 bg-light-canvas/95 dark:bg-dark-canvas/95 border-b border-light-border dark:border-dark-border px-space-4 flex items-center justify-between">
+      <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface tracking-tight">◧ Notes</span>
+      <div class="flex items-center gap-space-2">
+        <a href="#mobile-search" aria-label="Jump to search" class="w-11 h-11 rounded inline-flex items-center justify-center text-light-on-surface-muted hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus-ring">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">search</span>
+        </a>
+        <a href="../settings/Settings.html" aria-label="Account settings" class="w-9 h-9 rounded-full bg-light-primary/15 dark:bg-dark-primary/20 text-light-primary dark:text-dark-primary flex items-center justify-center font-label text-label-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus-ring">CV</a>
+      </div>
+    </header>
+
+    <!-- Horizontally Scrollable Category Chips -->
+    <nav aria-label="Categories" class="border-b border-light-border dark:border-dark-border bg-light-canvas dark:bg-dark-canvas px-space-4 py-space-2 overflow-x-auto">
+      <div class="flex items-center gap-space-2 w-max">
+        <button type="button" aria-pressed="true" class="min-h-[36px] px-space-3 py-space-1 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm whitespace-nowrap">All notes</button>
+        <button type="button" aria-pressed="false" class="min-h-[36px] px-space-3 py-space-1 rounded-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border inline-flex items-center gap-space-2 font-label text-label-sm whitespace-nowrap">
+          <span class="w-2 h-2 rounded-full bg-cat-indigo" aria-hidden="true"></span>Work
+        </button>
+        <button type="button" aria-pressed="false" class="min-h-[36px] px-space-3 py-space-1 rounded-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border inline-flex items-center gap-space-2 font-label text-label-sm whitespace-nowrap">
+          <span class="w-2 h-2 rounded-full bg-cat-teal" aria-hidden="true"></span>Home
+        </button>
+        <button type="button" aria-pressed="false" class="min-h-[36px] px-space-3 py-space-1 rounded-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border inline-flex items-center gap-space-2 font-label text-label-sm whitespace-nowrap">
+          <span class="w-2 h-2 rounded-full bg-cat-plum" aria-hidden="true"></span>Ideas
+        </button>
+      </div>
+    </nav>
+
+    <!-- Main Content (pb-24 clears the 64px fixed bottom nav) -->
+    <main class="flex-1 px-space-4 py-space-6 pb-24 flex flex-col gap-space-6">
+      <!-- Toolbar: Full-width search & Sort -->
+      <div class="flex flex-col gap-space-3">
+        <div class="relative flex items-center">
+          <span class="material-symbols-outlined text-[18px] text-light-on-surface-muted absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+          <input id="mobile-search" type="search" placeholder="Search notes…" aria-label="Search notes" class="w-full min-h-[44px] pl-space-8 pr-space-4 py-space-2 rounded bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-muted focus:outline-none focus:border-light-primary focus:ring-2 focus:ring-light-focus-ring">
+        </div>
+
+        <div class="flex items-center justify-between gap-space-3">
+          <div class="flex items-baseline gap-space-2">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">All notes</h1>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted tabular-nums">57 notes</span>
+          </div>
+
+          <select aria-label="Sort notes" class="min-h-[44px] px-space-3 py-space-2 rounded bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border font-label text-label-lg text-light-on-surface dark:text-dark-on-surface focus:outline-none focus:ring-2 focus:ring-light-focus-ring">
+            <option value="newest" selected>Newest first</option>
+            <option value="oldest">Oldest first</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Horizontally Scrollable Pinned Strip -->
+      <section aria-labelledby="pinned-heading" class="flex flex-col gap-space-3">
+        <div class="flex items-center gap-space-2">
+          <h2 id="pinned-heading" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Pinned</h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted tabular-nums">2 of 3</span>
+        </div>
+
+        <div class="flex gap-space-4 overflow-x-auto pb-space-2">
+          <article class="min-w-[280px] max-w-[280px] shrink-0 bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border border-t-4 border-t-cat-indigo rounded-card p-space-4 flex flex-col justify-between gap-space-4">
+            <div class="flex flex-col gap-space-2">
+              <div class="flex items-start justify-between gap-space-2">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Q4 Sync Architecture</h3>
+                <span class="px-space-2 py-space-1 rounded-full bg-light-warning-bg text-light-amber-text font-label text-label-sm shrink-0">Pinned</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted line-clamp-3">Offline-first index syncing uses monotonic clocks per device so edits merge cleanly.</p>
+            </div>
+            <footer class="flex items-center justify-between gap-space-2">
+              <span class="inline-flex items-center gap-space-1 px-space-2 py-space-1 rounded-full bg-light-surface-inset font-label text-label-sm"><span class="w-2 h-2 rounded-full bg-cat-indigo"></span>Work</span>
+              <span class="font-label text-label-sm text-light-on-surface-muted tabular-nums">Edited 2h ago</span>
+            </footer>
+          </article>
+
+          <article class="min-w-[280px] max-w-[280px] shrink-0 bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border border-t-4 border-t-cat-teal rounded-card p-space-4 flex flex-col justify-between gap-space-4">
+            <div class="flex flex-col gap-space-2">
+              <div class="flex items-start justify-between gap-space-2">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Pantry &amp; Espresso</h3>
+                <span class="px-space-2 py-space-1 rounded-full bg-light-warning-bg text-light-amber-text font-label text-label-sm shrink-0">Pinned</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted line-clamp-3">Restock Ethiopian Yirgacheffe whole beans, oat milk, and flaky sea salt.</p>
+            </div>
+            <footer class="flex items-center justify-between gap-space-2">
+              <span class="inline-flex items-center gap-space-1 px-space-2 py-space-1 rounded-full bg-light-surface-inset font-label text-label-sm"><span class="w-2 h-2 rounded-full bg-cat-teal"></span>Home</span>
+              <span class="font-label text-label-sm text-light-on-surface-muted tabular-nums">Edited 5h ago</span>
+            </footer>
+          </article>
+        </div>
+      </section>
+
+      <!-- Single-Column Note Cards -->
+      <section aria-label="Notes list" class="flex flex-col gap-space-4">
+        <article class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border border-t-4 border-t-cat-plum rounded-card p-space-4 flex flex-col gap-space-4">
+          <div class="flex flex-col gap-space-2">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Quiet Software</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted line-clamp-3">Tools that respect attention feel like well-bound notebooks. They open quickly and stay out of the way.</p>
+          </div>
+          <footer class="flex items-center justify-between gap-space-2">
+            <span class="inline-flex items-center gap-space-1 px-space-2 py-space-1 rounded-full bg-light-surface-inset font-label text-label-sm"><span class="w-2 h-2 rounded-full bg-cat-plum"></span>Ideas</span>
+            <span class="font-label text-label-sm text-light-on-surface-muted tabular-nums">Edited 1d ago</span>
+          </footer>
+        </article>
+
+        <article class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border border-t-4 border-t-cat-indigo rounded-card p-space-4 flex flex-col gap-space-4">
+          <div class="flex flex-col gap-space-2">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Critique Checklist</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted line-clamp-3">Verify keyboard focus rings on every interactive control and confirm empty states give a clear next step.</p>
+          </div>
+          <footer class="flex items-center justify-between gap-space-2">
+            <span class="inline-flex items-center gap-space-1 px-space-2 py-space-1 rounded-full bg-light-surface-inset font-label text-label-sm"><span class="w-2 h-2 rounded-full bg-cat-indigo"></span>Work</span>
+            <span class="font-label text-label-sm text-light-on-surface-muted tabular-nums">Edited 2d ago</span>
+          </footer>
+        </article>
+
+        <article class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border border-t-4 border-t-cat-rust rounded-card p-space-4 flex flex-col gap-space-4">
+          <div class="flex flex-col gap-space-2">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Sourdough Ratios</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted line-clamp-3">75% hydration with 20% whole wheat flour, 2% sea salt, and an overnight cold retard at 4°C.</p>
+          </div>
+          <footer class="flex items-center justify-between gap-space-2">
+            <span class="inline-flex items-center gap-space-1 px-space-2 py-space-1 rounded-full bg-light-surface-inset font-label text-label-sm"><span class="w-2 h-2 rounded-full bg-cat-rust"></span>Home</span>
+            <span class="font-label text-label-sm text-light-on-surface-muted tabular-nums">Edited 4d ago</span>
+          </footer>
+        </article>
+      </section>
+
+      <!-- Full-width Load More Button -->
+      <button type="button" class="w-full min-h-[44px] px-space-4 py-space-2 rounded bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border hover:border-light-border-strong font-label text-label-lg text-light-on-surface dark:text-dark-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus-ring">
+        <span data-design-text-token="label-lg">Load more</span>
+      </button>
+    </main>
+
+    <!-- Bottom Navigation (64px + safe area) -->
+    <nav aria-label="Primary" class="fixed bottom-0 left-0 right-0 z-30 bg-light-surface dark:bg-dark-surface border-t border-light-border dark:border-dark-border px-space-4 h-16 flex items-center justify-around">
+      <a href="#" aria-current="page" class="min-w-[64px] min-h-[44px] flex flex-col items-center justify-center gap-space-1 text-light-primary dark:text-dark-primary">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">description</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Notes</span>
+      </a>
+
+      <a href="../notes-new-mobile/NewNoteModalMobile.html" class="min-w-[64px] min-h-[44px] -mt-space-4 px-space-4 py-space-2 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary border border-light-primary dark:border-dark-primary flex items-center justify-center gap-space-1 font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus-ring focus-visible:ring-offset-2">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+        <span data-design-text-token="label-lg">New</span>
+      </a>
+
+      <a href="../settings/Settings.html" class="min-w-[64px] min-h-[44px] flex flex-col items-center justify-center gap-space-1 text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-light-on-surface">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Settings</span>
+      </a>
+    </nav>
+  </div>
+
+
+</body></html>

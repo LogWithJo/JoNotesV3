@@ -1,0 +1,295 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings — Notes</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'cat-indigo': '#3249D6',
+        'cat-teal': '#1B7F86',
+        'cat-plum': '#8A3A9C',
+        'cat-rust': '#B4532A',
+        'cat-olive': '#5E7A1E',
+        'cat-slate': '#4B5A78',
+        'light-canvas': '#F4F6FA',
+        'light-surface-inset': '#E9EDF4',
+        'light-surface': '#FFFFFF',
+        'light-surface-raised': '#FFFFFF',
+        'light-on-surface': '#1A2133',
+        'light-on-surface-muted': '#5A6479',
+        'light-primary': '#3249D6',
+        'light-primary-hover': '#2639B3',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#E5A91A',
+        'light-amber-text': '#7A5200',
+        'light-border': '#D8DEE9',
+        'light-border-strong': '#B5BFD1',
+        'light-success': '#1E7F54',
+        'light-success-bg': '#E3F4EB',
+        'light-warning': '#A86400',
+        'light-warning-bg': '#FBEFD9',
+        'light-error': '#C23A3A',
+        'light-error-bg': '#FBE7E7',
+        'light-focus-ring': '#3249D6',
+        'dark-canvas': '#121827',
+        'dark-surface-inset': '#0D1220',
+        'dark-surface': '#1A2236',
+        'dark-surface-raised': '#222C45',
+        'dark-on-surface': '#E8ECF6',
+        'dark-on-surface-muted': '#98A2B8',
+        'dark-primary': '#9AAAFF',
+        'dark-primary-hover': '#B3BFFF',
+        'dark-on-primary': '#121827',
+        'dark-secondary': '#F2B84B',
+        'dark-amber-text': '#F2B84B',
+        'dark-border': '#2B3550',
+        'dark-border-strong': '#40507A',
+        'dark-success': '#4CC38A',
+        'dark-success-bg': '#16352A',
+        'dark-warning': '#F2A93B',
+        'dark-warning-bg': '#3A2C12',
+        'dark-error': '#F27878',
+        'dark-error-bg': '#3D1D24',
+        'dark-focus-ring': '#9AAAFF',
+      },
+      borderRadius: {
+        'DEFAULT': '8px',
+        'card': '10px',
+        'modal': '16px',
+        'sheet': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'space-1': '4px',
+        'space-2': '8px',
+        'space-3': '12px',
+        'space-4': '16px',
+        'space-6': '24px',
+        'space-8': '32px',
+        'space-12': '48px',
+        'space-16': '64px',
+      },
+      fontFamily: {
+        'display': ['"Newsreader"', 'sans-serif'],
+        'title': ['"Newsreader"', 'sans-serif'],
+        'headline': ['"Newsreader"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-0.025em', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'section-title': ['40px', { lineHeight: '48px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'section-title-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'note-title': ['30px', { lineHeight: '38px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'note-body': ['18px', { lineHeight: '30px', fontWeight: '400' }],
+        'body-lg': ['18px', { lineHeight: '28px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;family=Newsreader:opsz,wght@6..72,400;6..72,600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-canvas dark:bg-dark-canvas text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col md:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Left Sidebar (240px on desktop, #E9EDF4 inset surface, 1px right border) -->
+    <aside class="w-full md:w-[240px] md:shrink-0 bg-light-surface-inset dark:bg-dark-surface-inset border-b md:border-b-0 md:border-r border-light-border dark:border-dark-border flex flex-col justify-between p-space-4 md:min-h-[1024px]" data-stitch-vh="md:min-h-[1024px]===md:min-h-screen">
+      <div class="flex flex-col gap-space-6">
+        <div class="flex items-center justify-between md:flex-col md:items-stretch gap-space-4">
+          <div class="flex items-center justify-between px-space-2">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface tracking-tight">◧ Notes</span>
+          </div>
+          <a href="../notes-new/NewNoteModal.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-space-2 px-space-4 py-space-2 rounded bg-light-primary dark:bg-dark-primary hover:bg-light-primary-hover dark:hover:bg-dark-primary-hover text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus-ring dark:focus-visible:ring-dark-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-light-surface-inset dark:focus-visible:ring-offset-dark-surface-inset">
+            <span data-design-text-token="label-lg">+ New note</span>
+          </a>
+        </div>
+
+        <nav aria-label="Notes navigation" class="flex flex-col gap-space-4">
+          <a href="../notes/Notes.html" class="flex items-center justify-between px-space-3 py-space-2 rounded hover:bg-light-surface/60 dark:hover:bg-dark-surface/60 text-light-on-surface dark:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus-ring">
+            <span data-design-text-token="label-lg">All notes</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted tabular-nums">57</span>
+          </a>
+
+          <div class="flex flex-col gap-space-1">
+            <span data-design-text-token="label-sm" class="px-space-3 py-space-1 font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Categories</span>
+            <a href="../notes/Notes.html" class="flex items-center justify-between px-space-3 py-space-2 rounded hover:bg-light-surface/60 dark:hover:bg-dark-surface/60 text-light-on-surface dark:text-dark-on-surface font-body text-body-md">
+              <span class="flex items-center gap-space-2">
+                <span class="w-2 h-2 rounded-full bg-cat-indigo shrink-0" aria-hidden="true"></span>
+                <span data-design-text-token="body-md">Work</span>
+              </span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted tabular-nums">12</span>
+            </a>
+            <a href="../notes/Notes.html" class="flex items-center justify-between px-space-3 py-space-2 rounded hover:bg-light-surface/60 dark:hover:bg-dark-surface/60 text-light-on-surface dark:text-dark-on-surface font-body text-body-md">
+              <span class="flex items-center gap-space-2">
+                <span class="w-2 h-2 rounded-full bg-cat-teal shrink-0" aria-hidden="true"></span>
+                <span data-design-text-token="body-md">Home</span>
+              </span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted tabular-nums">8</span>
+            </a>
+            <a href="../notes/Notes.html" class="flex items-center justify-between px-space-3 py-space-2 rounded hover:bg-light-surface/60 dark:hover:bg-dark-surface/60 text-light-on-surface dark:text-dark-on-surface font-body text-body-md">
+              <span class="flex items-center gap-space-2">
+                <span class="w-2 h-2 rounded-full bg-cat-plum shrink-0" aria-hidden="true"></span>
+                <span data-design-text-token="body-md">Ideas</span>
+              </span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted tabular-nums">20</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <!-- Bottom Account Row (active indicator on Settings) -->
+      <a href="#" aria-current="page" class="hidden md:flex items-center gap-space-3 p-space-2 mt-space-6 rounded bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus-ring">
+        <div class="w-8 h-8 rounded-full bg-light-primary/15 dark:bg-dark-primary/20 text-light-primary dark:text-dark-primary flex items-center justify-center font-label text-label-sm shrink-0" aria-hidden="true">CV</div>
+        <div class="min-w-0 flex flex-col">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface truncate">Clara Vance</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted truncate">clara@notes.app</span>
+        </div>
+      </a>
+    </aside>
+
+    <!-- Single 640px Settings Column -->
+    <main class="flex-1 min-w-0 px-space-6 py-space-12">
+      <div class="w-full max-w-[640px] mx-auto flex flex-col gap-space-8">
+        <header>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">Settings</h1>
+        </header>
+
+        <!-- Section 1: Profile -->
+        <section aria-labelledby="profile-heading" class="pt-space-8 border-t border-light-border dark:border-dark-border flex flex-col gap-space-6">
+          <h2 id="profile-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Profile</h2>
+
+          <!-- Loaded Profile Content -->
+          <div id="profile-loaded" class="flex flex-col gap-space-4">
+            <div class="flex items-center gap-space-4">
+              <!-- 56px round avatar with fallback initials -->
+              <div class="w-14 h-14 rounded-full bg-light-primary/15 dark:bg-dark-primary/20 border border-light-border dark:border-dark-border text-light-primary dark:text-dark-primary flex items-center justify-center font-headline text-headline-md shrink-0" aria-hidden="true">CV</div>
+              <div class="flex flex-col gap-space-1 min-w-0">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface truncate">Clara Vance</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted truncate">clara@notes.app</p>
+              </div>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted tabular-nums">Member since March 4, 2026</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Your name and photo come from the account you signed in with.</p>
+          </div>
+
+          <!-- Loading Profile Skeleton (hidden by default) -->
+          <div id="profile-loading" class="hidden flex items-center gap-space-4" aria-label="Loading profile">
+            <div class="w-14 h-14 rounded-full bg-light-surface-inset dark:bg-dark-surface-inset animate-pulse shrink-0"></div>
+            <div class="flex flex-col gap-space-2">
+              <div class="h-5 w-36 rounded bg-light-surface-inset dark:bg-dark-surface-inset animate-pulse"></div>
+              <div class="h-4 w-48 rounded bg-light-surface-inset dark:bg-dark-surface-inset animate-pulse"></div>
+            </div>
+          </div>
+
+          <!-- Profile Error State (hidden by default) -->
+          <div id="profile-error" role="alert" class="hidden flex items-center justify-between gap-space-4 p-space-4 rounded bg-light-error-bg dark:bg-dark-error-bg border border-light-error/30 dark:border-dark-error/30">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-error dark:text-dark-error">We couldn&#39;t load your profile.</span>
+            <button id="retry-profile-btn" type="button" class="px-space-3 py-space-1 rounded bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border font-label text-label-lg text-light-on-surface dark:text-dark-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus-ring">Try again</button>
+          </div>
+        </section>
+
+        <!-- Section 2: Appearance -->
+        <section aria-labelledby="appearance-heading" class="pt-space-8 border-t border-light-border dark:border-dark-border flex flex-col gap-space-6">
+          <h2 id="appearance-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Appearance</h2>
+
+          <fieldset class="flex flex-col gap-space-3">
+            <legend data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface mb-space-2">Theme</legend>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-space-3">
+              <label class="flex items-center gap-space-3 p-space-3 rounded bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border hover:border-light-border-strong dark:hover:border-dark-border-strong cursor-pointer">
+                <input type="radio" name="theme" value="system" class="text-light-primary dark:text-dark-primary focus:ring-light-focus-ring dark:focus:ring-dark-focus-ring">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">System</span>
+              </label>
+
+              <label class="flex items-center gap-space-3 p-space-3 rounded bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border hover:border-light-border-strong dark:hover:border-dark-border-strong cursor-pointer">
+                <input type="radio" name="theme" value="light" checked class="text-light-primary dark:text-dark-primary focus:ring-light-focus-ring dark:focus:ring-dark-focus-ring">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Light</span>
+              </label>
+
+              <label class="flex items-center gap-space-3 p-space-3 rounded bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border hover:border-light-border-strong dark:hover:border-dark-border-strong cursor-pointer">
+                <input type="radio" name="theme" value="dark" class="text-light-primary dark:text-dark-primary focus:ring-light-focus-ring dark:focus:ring-dark-focus-ring">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Dark</span>
+              </label>
+            </div>
+          </fieldset>
+        </section>
+
+        <!-- Section 3: Session -->
+        <section aria-labelledby="session-heading" class="pt-space-8 border-t border-light-border dark:border-dark-border flex flex-col items-start gap-space-4">
+          <h2 id="session-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Session</h2>
+          <button id="sign-out-btn" type="button" class="inline-flex items-center justify-center px-space-4 py-space-2 rounded bg-light-surface dark:bg-dark-surface border border-light-error/40 dark:border-dark-error/40 hover:bg-light-error-bg dark:hover:bg-dark-error-bg text-light-error dark:text-dark-error font-label text-label-lg transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-error dark:focus-visible:ring-dark-error focus-visible:ring-offset-2 focus-visible:ring-offset-light-canvas dark:focus-visible:ring-offset-dark-canvas">
+            <span data-design-text-token="label-lg">Sign out</span>
+          </button>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Sign-out Success Toast -->
+  <div id="signout-toast" role="status" aria-live="polite" class="hidden fixed bottom-6 right-6 z-50 flex items-center gap-space-2 px-space-4 py-space-3 rounded bg-light-success-bg dark:bg-dark-success-bg border border-light-success/30 dark:border-dark-success/30 text-light-success dark:text-dark-success">
+    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+    <span data-design-text-token="label-lg" class="font-label text-label-lg">Signed out.</span>
+  </div>
+
+  <script>
+    (function () {
+      const themeRadios = document.querySelectorAll('input[name="theme"]');
+      const signOutBtn = document.getElementById('sign-out-btn');
+      const toast = document.getElementById('signout-toast');
+
+      function applyTheme(val) {
+        const root = document.documentElement;
+        if (val === 'dark') {
+          root.classList.add('dark');
+        } else if (val === 'light') {
+          root.classList.remove('dark');
+        } else {
+          const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          root.classList.toggle('dark', prefersDark);
+        }
+      }
+
+      themeRadios.forEach(function (radio) {
+        radio.addEventListener('change', function () {
+          applyTheme(this.value);
+        });
+      });
+
+      signOutBtn.addEventListener('click', function () {
+        toast.classList.remove('hidden');
+        setTimeout(function () {
+          toast.classList.add('hidden');
+        }, 3000);
+      });
+    })();
+  </script>
+
+
+</body></html>

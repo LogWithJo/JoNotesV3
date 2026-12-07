@@ -1,0 +1,286 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Q4 Sync Architecture — Notes</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'cat-indigo': '#3249D6',
+        'cat-teal': '#1B7F86',
+        'cat-plum': '#8A3A9C',
+        'cat-rust': '#B4532A',
+        'cat-olive': '#5E7A1E',
+        'cat-slate': '#4B5A78',
+        'light-canvas': '#F4F6FA',
+        'light-surface-inset': '#E9EDF4',
+        'light-surface': '#FFFFFF',
+        'light-surface-raised': '#FFFFFF',
+        'light-on-surface': '#1A2133',
+        'light-on-surface-muted': '#5A6479',
+        'light-primary': '#3249D6',
+        'light-primary-hover': '#2639B3',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#E5A91A',
+        'light-amber-text': '#7A5200',
+        'light-border': '#D8DEE9',
+        'light-border-strong': '#B5BFD1',
+        'light-success': '#1E7F54',
+        'light-success-bg': '#E3F4EB',
+        'light-warning': '#A86400',
+        'light-warning-bg': '#FBEFD9',
+        'light-error': '#C23A3A',
+        'light-error-bg': '#FBE7E7',
+        'light-focus-ring': '#3249D6',
+        'dark-canvas': '#121827',
+        'dark-surface-inset': '#0D1220',
+        'dark-surface': '#1A2236',
+        'dark-surface-raised': '#222C45',
+        'dark-on-surface': '#E8ECF6',
+        'dark-on-surface-muted': '#98A2B8',
+        'dark-primary': '#9AAAFF',
+        'dark-primary-hover': '#B3BFFF',
+        'dark-on-primary': '#121827',
+        'dark-secondary': '#F2B84B',
+        'dark-amber-text': '#F2B84B',
+        'dark-border': '#2B3550',
+        'dark-border-strong': '#40507A',
+        'dark-success': '#4CC38A',
+        'dark-success-bg': '#16352A',
+        'dark-warning': '#F2A93B',
+        'dark-warning-bg': '#3A2C12',
+        'dark-error': '#F27878',
+        'dark-error-bg': '#3D1D24',
+        'dark-focus-ring': '#9AAAFF',
+      },
+      borderRadius: {
+        'DEFAULT': '8px',
+        'card': '10px',
+        'modal': '16px',
+        'sheet': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'space-1': '4px',
+        'space-2': '8px',
+        'space-3': '12px',
+        'space-4': '16px',
+        'space-6': '24px',
+        'space-8': '32px',
+        'space-12': '48px',
+        'space-16': '64px',
+      },
+      fontFamily: {
+        'display': ['"Newsreader"', 'sans-serif'],
+        'title': ['"Newsreader"', 'sans-serif'],
+        'headline': ['"Newsreader"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-0.025em', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'section-title': ['40px', { lineHeight: '48px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'section-title-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'note-title': ['30px', { lineHeight: '38px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'note-body': ['18px', { lineHeight: '30px', fontWeight: '400' }],
+        'body-lg': ['18px', { lineHeight: '28px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;family=Newsreader:opsz,wght@6..72,400;6..72,600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-canvas dark:bg-dark-canvas text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- 72px Left Icon Rail -->
+    <aside class="w-[72px] shrink-0 bg-light-surface-inset dark:bg-dark-surface-inset border-r border-light-border dark:border-dark-border min-h-[1024px] flex flex-col items-center justify-between py-space-4 z-30" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col items-center gap-space-4">
+        <a href="../notes-tablet/NotesTablet.html" aria-label="Notes home" class="w-11 h-11 rounded flex items-center justify-center font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface/70">◧</a>
+        <a href="../notes-new-tablet/NewNoteModalTablet.html" aria-label="New note" class="w-11 h-11 rounded bg-light-primary dark:bg-dark-primary hover:bg-light-primary-hover text-light-on-primary dark:text-dark-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+        </a>
+        <a href="../notes-tablet/NotesTablet.html" aria-label="All notes" class="w-11 h-11 rounded bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border text-light-on-surface dark:text-dark-on-surface flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">description</span>
+        </a>
+      </div>
+      <a href="../settings/Settings.html" aria-label="Account settings" class="w-10 h-10 rounded-full bg-light-primary/15 text-light-primary flex items-center justify-center font-label text-label-sm">CV</a>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Top Bar -->
+      <header class="sticky top-0 z-20 h-space-16 bg-light-canvas/95 dark:bg-dark-canvas/95 border-b border-light-border dark:border-dark-border px-space-6 flex items-center justify-between gap-space-4">
+        <a href="../notes-tablet/NotesTablet.html" class="inline-flex items-center gap-space-2 px-space-2 py-space-1 rounded font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-inset focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus-ring">
+          <span data-design-text-token="label-lg">← All notes</span>
+        </a>
+
+        <div class="flex items-center gap-space-3">
+          <span id="autosave-text" role="status" aria-live="polite" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">Saved</span>
+
+          <button id="toggle-details-btn" type="button" aria-expanded="true" class="px-space-3 py-space-1 rounded bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border font-label text-label-lg text-light-on-surface dark:text-dark-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus-ring">
+            <span data-design-text-token="label-lg">Details</span>
+          </button>
+
+          <div class="relative">
+            <button id="top-overflow-btn" type="button" aria-label="More actions" aria-expanded="false" class="w-9 h-9 rounded inline-flex items-center justify-center text-light-on-surface-muted hover:bg-light-surface-inset focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus-ring">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">⋯</span>
+            </button>
+            <div id="top-overflow-menu" class="hidden absolute right-0 top-10 z-30 w-44 bg-light-surface-raised dark:bg-dark-surface-raised border border-light-border dark:border-dark-border rounded p-space-1 flex flex-col">
+              <button type="button" id="overflow-pin-btn" class="text-left px-space-3 py-space-2 rounded hover:bg-light-surface-inset font-body text-body-sm">Unpin note</button>
+              <a href="../note-delete-tablet/DeleteConfirmDialogTablet.html" class="px-space-3 py-space-2 rounded hover:bg-light-error-bg font-body text-body-sm text-light-error">Delete note</a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Reading Area + Collapsible Right Details Panel -->
+      <div class="flex-1 flex relative">
+        <main class="flex-1 min-w-0 px-space-6 py-space-8 flex justify-center">
+          <div class="w-full max-w-[640px] flex flex-col gap-space-6">
+            <div>
+              <label for="detail-title" class="sr-only">Note title</label>
+              <input id="detail-title" type="text" value="Q4 Sync Architecture" class="w-full px-space-2 py-space-1 -mx-space-2 rounded bg-transparent border border-transparent focus:bg-light-surface dark:focus:bg-dark-surface focus:border-light-border font-headline text-note-title text-light-on-surface dark:text-dark-on-surface focus:outline-none focus:ring-2 focus:ring-light-focus-ring">
+            </div>
+
+            <div>
+              <label for="detail-body" class="sr-only">Note content</label>
+              <textarea id="detail-body" rows="14" placeholder="Start writing…" class="w-full max-w-[68ch] px-space-2 py-space-2 -mx-space-2 rounded bg-transparent border border-transparent focus:bg-light-surface dark:focus:bg-dark-surface focus:border-light-border font-headline text-note-body text-light-on-surface dark:text-dark-on-surface focus:outline-none focus:ring-2 focus:ring-light-focus-ring resize-none">Offline-first index syncing uses monotonic clocks per device so edits merge cleanly without overwriting local drafts.
+
+Key principles for the next milestone:
+1. Keep every local keystroke in memory and flush to IndexedDB within 120ms.
+2. Debounce network sync at 800ms after typing stops, and also flush immediately on blur.
+3. Never block the writing surface with modal spinners when a background retry is sufficient.</textarea>
+            </div>
+          </div>
+        </main>
+
+        <!-- Collapsible Right Details Panel (240px) -->
+        <aside id="details-panel" aria-label="Note details" class="w-[240px] shrink-0 bg-light-canvas dark:bg-dark-canvas border-l border-light-border dark:border-dark-border p-space-6 flex flex-col justify-between gap-space-6">
+          <div class="flex flex-col gap-space-6">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Details</h2>
+
+            <div class="flex flex-col gap-space-2">
+              <label for="detail-category" data-design-text-token="label-lg" class="font-label text-label-lg">Category</label>
+              <div class="relative flex items-center">
+                <span class="w-2.5 h-2.5 rounded-full bg-cat-indigo absolute left-3 pointer-events-none" aria-hidden="true"></span>
+                <select id="detail-category" class="w-full pl-space-8 pr-space-8 py-space-2 rounded bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border font-body text-body-md">
+                  <option value="Work" selected>Work</option>
+                  <option value="Home">Home</option>
+                  <option value="Ideas">Ideas</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-space-2">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Pinned</span>
+              <button id="pin-toggle-btn" type="button" class="w-full px-space-3 py-space-2 rounded bg-light-warning-bg border border-light-secondary/40 text-light-amber-text font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus-ring">
+                <span id="pin-btn-label" data-design-text-token="label-lg">Unpin note</span>
+              </button>
+            </div>
+
+            <dl class="flex flex-col gap-space-4 pt-space-2 border-t border-light-border dark:border-dark-border">
+              <div class="flex flex-col gap-space-1">
+                <dt data-design-text-token="label-lg" class="font-label text-label-lg">Created</dt>
+                <dd data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted tabular-nums">Mar 4, 2026</dd>
+              </div>
+              <div class="flex flex-col gap-space-1">
+                <dt data-design-text-token="label-lg" class="font-label text-label-lg">Edited</dt>
+                <dd data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted tabular-nums">2 hours ago</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="pt-space-4 border-t border-light-border dark:border-dark-border">
+            <a href="../note-delete-tablet/DeleteConfirmDialogTablet.html" class="w-full inline-flex items-center justify-center px-space-4 py-space-2 rounded bg-light-surface border border-light-error/40 hover:bg-light-error-bg text-light-error font-label text-label-lg">
+              <span data-design-text-token="label-lg">Delete note</span>
+            </a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const toggleDetailsBtn = document.getElementById('toggle-details-btn');
+      const detailsPanel = document.getElementById('details-panel');
+      const overflowBtn = document.getElementById('top-overflow-btn');
+      const overflowMenu = document.getElementById('top-overflow-menu');
+      const pinBtn = document.getElementById('pin-toggle-btn');
+      const pinLabel = document.getElementById('pin-btn-label');
+      const overflowPin = document.getElementById('overflow-pin-btn');
+      const titleInput = document.getElementById('detail-title');
+      const bodyInput = document.getElementById('detail-body');
+      const autosaveText = document.getElementById('autosave-text');
+
+      let isPinned = true;
+      let saveTimer = null;
+
+      toggleDetailsBtn.addEventListener('click', function () {
+        const isHidden = detailsPanel.classList.contains('hidden');
+        detailsPanel.classList.toggle('hidden', !isHidden);
+        detailsPanel.classList.toggle('flex', isHidden);
+        toggleDetailsBtn.setAttribute('aria-expanded', String(isHidden));
+      });
+
+      overflowBtn.addEventListener('click', function () {
+        const isHidden = overflowMenu.classList.contains('hidden');
+        overflowMenu.classList.toggle('hidden', !isHidden);
+        overflowBtn.setAttribute('aria-expanded', String(isHidden));
+      });
+
+      function togglePin() {
+        isPinned = !isPinned;
+        pinLabel.textContent = isPinned ? 'Unpin note' : '📌 Pin note';
+        overflowPin.textContent = isPinned ? 'Unpin note' : 'Pin note';
+      }
+
+      pinBtn.addEventListener('click', togglePin);
+      overflowPin.addEventListener('click', function () {
+        togglePin();
+        overflowMenu.classList.add('hidden');
+      });
+
+      function triggerAutosave() {
+        autosaveText.textContent = 'Saving…';
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(function () {
+          autosaveText.textContent = 'Saved';
+        }, 800);
+      }
+
+      titleInput.addEventListener('input', triggerAutosave);
+      bodyInput.addEventListener('input', triggerAutosave);
+    })();
+  </script>
+
+
+</body></html>

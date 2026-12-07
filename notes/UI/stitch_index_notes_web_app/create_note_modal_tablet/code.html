@@ -1,0 +1,248 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New note — Notes</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'cat-indigo': '#3249D6',
+        'cat-teal': '#1B7F86',
+        'cat-plum': '#8A3A9C',
+        'cat-rust': '#B4532A',
+        'cat-olive': '#5E7A1E',
+        'cat-slate': '#4B5A78',
+        'light-canvas': '#F4F6FA',
+        'light-surface-inset': '#E9EDF4',
+        'light-surface': '#FFFFFF',
+        'light-surface-raised': '#FFFFFF',
+        'light-on-surface': '#1A2133',
+        'light-on-surface-muted': '#5A6479',
+        'light-primary': '#3249D6',
+        'light-primary-hover': '#2639B3',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#E5A91A',
+        'light-amber-text': '#7A5200',
+        'light-border': '#D8DEE9',
+        'light-border-strong': '#B5BFD1',
+        'light-success': '#1E7F54',
+        'light-success-bg': '#E3F4EB',
+        'light-warning': '#A86400',
+        'light-warning-bg': '#FBEFD9',
+        'light-error': '#C23A3A',
+        'light-error-bg': '#FBE7E7',
+        'light-focus-ring': '#3249D6',
+        'dark-canvas': '#121827',
+        'dark-surface-inset': '#0D1220',
+        'dark-surface': '#1A2236',
+        'dark-surface-raised': '#222C45',
+        'dark-on-surface': '#E8ECF6',
+        'dark-on-surface-muted': '#98A2B8',
+        'dark-primary': '#9AAAFF',
+        'dark-primary-hover': '#B3BFFF',
+        'dark-on-primary': '#121827',
+        'dark-secondary': '#F2B84B',
+        'dark-amber-text': '#F2B84B',
+        'dark-border': '#2B3550',
+        'dark-border-strong': '#40507A',
+        'dark-success': '#4CC38A',
+        'dark-success-bg': '#16352A',
+        'dark-warning': '#F2A93B',
+        'dark-warning-bg': '#3A2C12',
+        'dark-error': '#F27878',
+        'dark-error-bg': '#3D1D24',
+        'dark-focus-ring': '#9AAAFF',
+      },
+      borderRadius: {
+        'DEFAULT': '8px',
+        'card': '10px',
+        'modal': '16px',
+        'sheet': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'space-1': '4px',
+        'space-2': '8px',
+        'space-3': '12px',
+        'space-4': '16px',
+        'space-6': '24px',
+        'space-8': '32px',
+        'space-12': '48px',
+        'space-16': '64px',
+      },
+      fontFamily: {
+        'display': ['"Newsreader"', 'sans-serif'],
+        'title': ['"Newsreader"', 'sans-serif'],
+        'headline': ['"Newsreader"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-0.025em', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'section-title': ['40px', { lineHeight: '48px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'section-title-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'note-title': ['30px', { lineHeight: '38px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'note-body': ['18px', { lineHeight: '30px', fontWeight: '400' }],
+        'body-lg': ['18px', { lineHeight: '28px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;family=Newsreader:opsz,wght@6..72,400;6..72,600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-canvas dark:bg-dark-canvas text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <!-- Background /notes tablet silhouette with 72px rail -->
+  <div class="min-h-[1024px] flex pointer-events-none select-none" aria-hidden="true" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <aside class="w-[72px] shrink-0 bg-light-surface-inset dark:bg-dark-surface-inset border-r border-light-border dark:border-dark-border min-h-[1024px] flex flex-col items-center justify-between py-space-4" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col items-center gap-space-4">
+        <div class="w-11 h-11 rounded bg-light-border/60 dark:bg-dark-border/60"></div>
+        <div class="w-11 h-11 rounded bg-light-primary/80 dark:bg-dark-primary/80"></div>
+        <div class="w-11 h-11 rounded bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border"></div>
+        <div class="w-11 h-11 rounded bg-light-border/40 dark:bg-dark-border/40"></div>
+      </div>
+      <div class="w-10 h-10 rounded-full bg-light-border/70 dark:bg-dark-border/70"></div>
+    </aside>
+
+    <div class="flex-1 min-w-0 flex flex-col">
+      <div class="h-space-16 border-b border-light-border dark:border-dark-border px-space-6 flex items-center gap-space-3">
+        <div class="flex-1 h-10 rounded bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border"></div>
+        <div class="w-32 h-10 rounded bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border"></div>
+        <div class="w-24 h-10 rounded bg-light-primary/80 dark:bg-dark-primary/80"></div>
+      </div>
+      <div class="flex-1 px-space-6 py-space-8 flex flex-col gap-space-8">
+        <div class="h-9 w-40 rounded bg-light-border/60 dark:bg-dark-border/60"></div>
+        <div class="grid grid-cols-2 gap-space-6">
+          <div class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border border-t-4 border-t-cat-indigo rounded-card p-space-4 h-44"></div>
+          <div class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border border-t-4 border-t-cat-teal rounded-card p-space-4 h-44"></div>
+          <div class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border border-t-4 border-t-cat-plum rounded-card p-space-4 h-44"></div>
+          <div class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border border-t-4 border-t-cat-rust rounded-card p-space-4 h-44"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Centered 640px Modal over /notes -->
+  <div class="fixed inset-0 z-40 bg-[rgba(26,33,51,0.45)] dark:bg-[rgba(5,8,16,0.65)] flex items-center justify-center p-space-6">
+    <div role="dialog" aria-modal="true" aria-labelledby="modal-title" class="w-full max-w-[640px] bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-modal flex flex-col overflow-hidden">
+      <header class="px-space-6 py-space-4 border-b border-light-border dark:border-dark-border flex items-center justify-between">
+        <h1 id="modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">New note</h1>
+        <a href="../notes-tablet/NotesTablet.html" aria-label="Close modal" class="w-8 h-8 rounded inline-flex items-center justify-center text-light-on-surface-muted hover:bg-light-surface-inset focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus-ring">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">✕</span>
+        </a>
+      </header>
+
+      <form id="new-note-form" novalidate class="flex flex-col">
+        <div class="p-space-6 flex flex-col gap-space-6">
+          <label class="flex flex-col gap-space-2">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Title</span>
+            <input id="note-title" type="text" required placeholder="Give your note a title" class="w-full px-space-3 py-space-2 rounded bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-muted focus:outline-none focus:border-light-primary focus:ring-2 focus:ring-light-focus-ring focus:ring-offset-2">
+            <span id="title-error" role="alert" data-design-text-token="body-sm" class="hidden font-body text-body-sm text-light-error">Add a title.</span>
+          </label>
+
+          <div class="flex flex-col gap-space-2 relative">
+            <label for="note-category" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Category</label>
+            <div class="relative flex items-center">
+              <span id="selected-cat-dot" class="w-2.5 h-2.5 rounded-full bg-cat-indigo absolute left-3 pointer-events-none" aria-hidden="true"></span>
+              <input id="note-category" type="text" role="combobox" aria-expanded="false" aria-controls="category-listbox" value="Work" placeholder="Choose or type a category" class="w-full pl-space-8 pr-space-8 py-space-2 rounded bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border text-body-md text-light-on-surface dark:text-dark-on-surface focus:outline-none focus:border-light-primary focus:ring-2 focus:ring-light-focus-ring focus:ring-offset-2">
+              <button id="toggle-category-list" type="button" aria-label="Toggle category options" class="absolute right-2 w-7 h-7 rounded inline-flex items-center justify-center text-light-on-surface-muted">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">expand_more</span>
+              </button>
+            </div>
+
+            <ul id="category-listbox" role="listbox" class="hidden absolute top-[72px] left-0 right-0 z-50 bg-light-surface-raised dark:bg-dark-surface-raised border border-light-border dark:border-dark-border rounded p-space-1 flex flex-col">
+              <li role="option" data-cat-name="Work" data-cat-color="bg-cat-indigo" class="flex items-center gap-space-2 px-space-3 py-space-2 rounded hover:bg-light-surface-inset cursor-pointer font-body text-body-md">
+                <span class="w-2.5 h-2.5 rounded-full bg-cat-indigo" aria-hidden="true"></span>Work
+              </li>
+              <li role="option" data-cat-name="Home" data-cat-color="bg-cat-teal" class="flex items-center gap-space-2 px-space-3 py-space-2 rounded hover:bg-light-surface-inset cursor-pointer font-body text-body-md">
+                <span class="w-2.5 h-2.5 rounded-full bg-cat-teal" aria-hidden="true"></span>Home
+              </li>
+              <li role="option" data-cat-name="Ideas" data-cat-color="bg-cat-plum" class="flex items-center gap-space-2 px-space-3 py-space-2 rounded hover:bg-light-surface-inset cursor-pointer font-body text-body-md">
+                <span class="w-2.5 h-2.5 rounded-full bg-cat-plum" aria-hidden="true"></span>Ideas
+              </li>
+            </ul>
+            <span id="category-error" role="alert" data-design-text-token="body-sm" class="hidden font-body text-body-sm text-light-error">Choose or type a category.</span>
+          </div>
+
+          <label class="flex flex-col gap-space-2">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Content (optional)</span>
+            <textarea id="note-content" rows="5" placeholder="Write your note…" class="w-full px-space-3 py-space-3 rounded bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border font-headline text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:font-body placeholder:text-light-on-surface-muted focus:outline-none focus:border-light-primary focus:ring-2 focus:ring-light-focus-ring focus:ring-offset-2 resize-none"></textarea>
+          </label>
+        </div>
+
+        <footer class="px-space-6 py-space-4 border-t border-light-border dark:border-dark-border flex items-center justify-end gap-space-3">
+          <a href="../notes-tablet/NotesTablet.html" class="px-space-4 py-space-2 rounded bg-light-surface border border-light-border font-label text-label-lg text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus-ring">
+            <span data-design-text-token="label-lg">Cancel</span>
+          </a>
+          <button type="submit" class="px-space-4 py-space-2 rounded bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-focus-ring focus-visible:ring-offset-2">
+            <span data-design-text-token="label-lg">Create note</span>
+          </button>
+        </footer>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const form = document.getElementById('new-note-form');
+      const titleInput = document.getElementById('note-title');
+      const titleError = document.getElementById('title-error');
+      const catInput = document.getElementById('note-category');
+      const catError = document.getElementById('category-error');
+      const selectedDot = document.getElementById('selected-cat-dot');
+      const listbox = document.getElementById('category-listbox');
+      const toggleBtn = document.getElementById('toggle-category-list');
+
+      function setOpen(open) {
+        listbox.classList.toggle('hidden', !open);
+        catInput.setAttribute('aria-expanded', String(open));
+      }
+
+      toggleBtn.addEventListener('click', function () { setOpen(listbox.classList.contains('hidden')); });
+      catInput.addEventListener('focus', function () { setOpen(true); });
+
+      listbox.querySelectorAll('[role="option"]').forEach(function (opt) {
+        opt.addEventListener('click', function () {
+          catInput.value = opt.getAttribute('data-cat-name');
+          selectedDot.className = 'w-2.5 h-2.5 rounded-full ' + opt.getAttribute('data-cat-color') + ' absolute left-3 pointer-events-none';
+          setOpen(false);
+        });
+      });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        titleError.classList.toggle('hidden', titleInput.value.trim().length > 0);
+        catError.classList.toggle('hidden', catInput.value.trim().length > 0);
+      });
+    })();
+  </script>
+
+
+</body></html>

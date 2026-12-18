@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notes — Desktop views</title>
+  <style>
+    :root{color-scheme:light;--ink:#20201d;--muted:#706f69;--paper:#f5f1e8;--card:#fffdf8;--line:#d9d3c7;--accent:#315c4b}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+    header{max-width:1180px;margin:auto;padding:52px 28px 28px}h1{font:600 clamp(2.2rem,5vw,4rem)/1.05 Georgia,serif;margin:0 0 12px}p{color:var(--muted);margin:0;max-width:650px}
+    main{max-width:1180px;margin:auto;padding:20px 28px 64px}.toolbar{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:26px}input,select{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:11px 13px;font:inherit}input{min-width:260px;flex:1}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:19px;display:flex;flex-direction:column;min-height:145px;box-shadow:0 4px 18px #3d332410}.card h2{font-size:1.05rem;margin:0 0 6px}.card small{color:var(--muted);margin-bottom:18px}.card a{margin-top:auto;color:var(--accent);font-weight:650;text-decoration:none}.card a:hover{text-decoration:underline}.empty{color:var(--muted);padding:30px 0}@media(max-width:600px){header,main{padding-left:18px;padding-right:18px}input{min-width:100%}}
+  </style>
+</head>
+<body>
+  <header><h1>Desktop views</h1><p>A browsable index of the desktop experience states. Search or filter by flow, then open any view in its own page.</p></header>
+  <main>
+    <div class="toolbar"><input id="search" type="search" placeholder="Search views…" aria-label="Search desktop views"><select id="filter" aria-label="Filter desktop views"><option value="all">All views</option><option value="auth">Authentication</option><option value="notes">Notes</option><option value="errors">Errors & dialogs</option></select></div>
+    <section class="grid" id="views" aria-live="polite"></section>
+  </main>
+  <script>
+    const views = [
+      ['Public landing page','public_landing_page','auth'],['Sign in or create account','sign_in_or_create_account','auth'],['OAuth transition','oauth_transition','auth'],
+      ['All notes workspace','all_notes_workspace','notes'],['Read and edit note','read_and_edit_note','notes'],['Create note modal','create_note_modal','notes'],['Settings — account & appearance','settings_account_and_appearance','notes'],
+      ['Account not found','account_not_found','errors'],['Note not found','note_not_found','errors'],['Page not found','page_not_found','errors'],['Signed-in not-found fallback','signed_in_not_found_fallback','errors'],['Delete confirmation dialog','delete_confirmation_dialog','errors']
+    ];
+    const grid=document.querySelector('#views'), search=document.querySelector('#search'), filter=document.querySelector('#filter');
+    function render(){const q=search.value.toLowerCase(), f=filter.value; const shown=views.filter(v=>(f==='all'||v[2]===f)&&v[0].toLowerCase().includes(q)); grid.innerHTML=shown.length?shown.map(v=>`<article class="card"><h2>${v[0]}</h2><small>${v[1]}/code.html</small><a href="${v[1]}/code.html">Open desktop view →</a></article>`).join(''):'<p class="empty">No matching desktop views.</p>';}
+    search.addEventListener('input',render); filter.addEventListener('change',render); render();
+  </script>
+</body>
+</html>

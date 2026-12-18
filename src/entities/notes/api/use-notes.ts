@@ -1,13 +1,13 @@
-import { queryOptions, useInfiniteQuery } from '@tanstack/react-query';
-import { fetchNotesCursor, fetchNotesOffset } from './notes.api';
+import { queryOptions, useInfiniteQuery } from "@tanstack/react-query";
+import { fetchNotesCursor, fetchNotesOffset } from "./notes.api";
 import type {
   CursorPageRequest,
   NotesFilters,
   OffsetPageRequest,
-} from '../model/notes.schema';
-import { notesKeys } from './keys';
+} from "../model/notes.schema";
+import { notesKeys } from "./keys";
 
-export const fetchOffsetNotes = (
+export const offsetNotesQueryOptions = (
   pagination: OffsetPageRequest,
   filters: NotesFilters,
 ) => {
@@ -18,7 +18,7 @@ export const fetchOffsetNotes = (
 };
 
 export const useInfiniteNotes = (
-  pagination: Pick<CursorPageRequest, 'limit'>,
+  pagination: Pick<CursorPageRequest, "limit">,
   filters: NotesFilters,
 ) => {
   return useInfiniteQuery({

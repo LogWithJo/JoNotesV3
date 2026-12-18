@@ -1,8 +1,8 @@
-import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { authKeys } from '../../../entities/user';
-import { continueAuth } from './login.api';
-import type { LoginInput } from '../model/login.schema';
-import { notesKeys } from '../../../entities/notes';
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { authKeys } from "../../../entities/user";
+import { continueAuth } from "./login.api";
+import type { LoginInput } from "../model/login.schema";
+import { notesKeys } from "../../../entities/notes";
 
 export const useLogin = () => {
   const queryClient = useQueryClient();

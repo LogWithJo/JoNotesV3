@@ -1,9 +1,13 @@
-import { z } from 'zod';
+import { z } from "zod";
+
+export const sortOptionsSchema = z
+  .enum(["newest", "oldest", "az", "za"])
+  .default("newest");
 
 export const notesFilterSchema = z.object({
   category: z.string().trim().optional(),
   search: z.string().trim().optional(),
-  sort: z.enum(['newest', 'oldest', 'az', 'za']).default('newest'),
+  sort: sortOptionsSchema,
 });
 
 export const noteSchema = z.object({
@@ -18,10 +22,10 @@ export const noteSchema = z.object({
 });
 
 export const noteIdSchema = z
-  .number({ error: 'Note ID is required and must be a number' })
-  .int('Note ID must be a whole number')
+  .number({ error: "Note ID is required and must be a number" })
+  .int("Note ID must be a whole number")
   .positive()
-  .min(1, 'Note ID must be at least 1');
+  .min(1, "Note ID must be at least 1");
 
 export const notesSchemaArray = z.array(noteSchema);
 const PAGE_NUMBER_SCHEMA = z.number().int().positive();
@@ -39,8 +43,8 @@ export const offsetNotesSchema = z
   .refine(
     (offsetResponse) => offsetResponse.items.length <= offsetResponse.limit,
     {
-      message: 'items length cannot exceed limit',
-      path: ['items'],
+      message: "items length cannot exceed limit",
+      path: ["items"],
     },
   );
 
@@ -78,3 +82,4 @@ export type NoteId = z.infer<typeof noteIdSchema>;
 export type Note = z.infer<typeof noteSchema>;
 export type NotesFilters = z.infer<typeof notesFilterSchema>;
 export type NoteCache = CursorCache | OffsetNotes;
+export type SortOptions = z.infer<typeof sortOptionsSchema>;

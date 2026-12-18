@@ -1,45 +1,35 @@
-import { useMutation, useQueryClient } from '@tanstack/react-query';
-import {
-  mapNotesCache,
-  notesKeys,
-  type Note,
-} from '../../../entities/notes';
-import { deleteNote } from './delete-note.api';
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { notesKeys, type Note } from "../../../entities/notes";
+import { deleteNote } from "./delete-note.api";
 
 export const useDeleteNote = () => {
   const queryClient = useQueryClient();
+
   return useMutation({
-    onMutate: async (noteId) => {
+    mutationFn: deleteNote,
+
+    onMutate: async (noteId: Note["id"]) => {
       await queryClient.cancelQueries({ queryKey: notesKeys.lists() });
-      const cachedQueries: [readonly unknown[], unknown][] = queryClient.getQueriesData({
+
+      const snapshots = queryClient.getQueriesData<Note[]>({
         queryKey: notesKeys.lists(),
       });
-      const snapshots: [readonly unknown[], unknown][] = [];
-      const removeNote: (items: Note[]) => Note[] = (items) =>
-        items.filter((note) => note.id !== noteId);
-      for (const cachedQuery of cachedQueries) {
-        const { mappedCache, snapshot } = mapNotesCache(
-          noteId,
-          cachedQuery,
-          removeNote,
-        );
 
-        if (snapshot) {
-          snapshots.push(snapshot);
-          queryClient.setQueryData(cachedQuery[0], mappedCache);
-        }
-      }
+      queryClient.setQueriesData<Note[]>(
+        { queryKey: notesKeys.lists() },
+        (old) => old?.filter((note) => note.id !== noteId),
+      );
+
       return { snapshots };
     },
-    mutationFn: deleteNote,
-    onError: (_error, _var, context) => {
-      if (!context?.snapshots) return;
-      context?.snapshots.forEach((snapshot) => {
-        if (!snapshot) return;
-        queryClient.setQueryData(snapshot[0], snapshot[1]);
+
+    onError: (_error, _noteId, context) => {
+      context?.snapshots.forEach(([key, data]) => {
+        queryClient.setQueryData(key, data);
       });
     },
-    onSuccess: (_, noteId) => {
+
+    onSettled: (_data, _error, noteId) => {
       queryClient.invalidateQueries({ queryKey: notesKeys.lists() });
       queryClient.removeQueries({ queryKey: notesKeys.detail(noteId) });
     },

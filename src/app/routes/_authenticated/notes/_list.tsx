@@ -1,5 +1,5 @@
 import { createFileRoute, Outlet } from "@tanstack/react-router";
-import NotesPage from "../../../../pages/notes/ui/notes-page";
+import { NotesPage } from "../../../../pages/notes";
 
 export const Route = createFileRoute("/_authenticated/notes/_list")({
   component: () => (

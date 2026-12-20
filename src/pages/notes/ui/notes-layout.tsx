@@ -1,10 +1,10 @@
 import { Outlet } from "@tanstack/react-router";
-import SideBar from "../../../wedgits/sidebar/ui/sidebar";
+import { Sidebar } from "../../../widgets/sidebar";
 
 function NotesLayout() {
   return (
     <>
-      <SideBar />
+      <Sidebar />
       <Outlet />
     </>
   );

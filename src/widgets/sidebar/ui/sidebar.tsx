@@ -1,10 +1,10 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { Link, useSearch } from "@tanstack/react-router";
 import { offsetNotesQueryOptions } from "../../../entities/notes";
-import { getCategoryCounts } from "../../../entities/notes/lib/get-unique-categories";
+import { getCategoryCounts } from "../../../entities/notes";
 import { Route as authenticatedRoute } from "../../../app/routes/_authenticated";
 
-function SideBar() {
+function Sidebar() {
   const { pagination, filter } = useSearch({ from: "/_authenticated/notes" });
   const { data } = useSuspenseQuery(
     offsetNotesQueryOptions(pagination, filter),
@@ -35,4 +35,4 @@ function SideBar() {
   );
 }
 
-export default SideBar;
+export default Sidebar;

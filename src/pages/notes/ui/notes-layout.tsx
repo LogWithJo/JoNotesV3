@@ -1,5 +1,5 @@
 import { Outlet } from "@tanstack/react-router";
-import SideBar from "../../../shared/ui/sidebar";
+import SideBar from "../../../wedgits/sidebar/ui/sidebar";
 
 function NotesLayout() {
   return (

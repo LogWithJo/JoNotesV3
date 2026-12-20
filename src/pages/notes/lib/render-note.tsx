@@ -1,7 +1,8 @@
+import { Link } from "@tanstack/react-router";
 import type { Note } from "../../../entities/notes";
 
 export const renderNote = (note: Note) => (
-  <div key={note.id}>
+  <Link to="/notes/$id" params={{ id: note.id.toString() }} key={note.id}>
     <h3>
       {note.title} {note.isPin && "📌"}
     </h3>
@@ -11,5 +12,5 @@ export const renderNote = (note: Note) => (
       Created: {note.createdAt.toLocaleDateString()} | Updated:{" "}
       {note.updatedAt.toLocaleDateString()}
     </small>
-  </div>
+  </Link>
 );

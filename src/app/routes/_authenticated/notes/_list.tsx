@@ -3,9 +3,9 @@ import NotesPage from "../../../../pages/notes/ui/notes-page";
 
 export const Route = createFileRoute("/_authenticated/notes/_list")({
   component: () => (
-    <>
+    <div>
       <NotesPage />
       <Outlet />
-    </>
+    </div>
   ),
 });

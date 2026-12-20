@@ -1,11 +1,9 @@
 import { createFileRoute, stripSearchParams } from "@tanstack/react-router";
 import { offsetNotesQueryOptions } from "../../../entities/notes";
 import { getMeOptions } from "../../../entities/user";
-import {
-  DEFAULT_NOTES_SEARCH,
-  schema,
-} from "../../../pages/notes/model/notes-search";
-import NotesLayout from "../../../pages/notes/ui/notes-layout";
+import { DEFAULT_NOTES_SEARCH, notesSearchSchema } from "../../../pages/notes";
+import { NotesLayout } from "../../../pages/notes";
+import AccountNotFound from "../../../pages/notes/ui/account-not-found";
 
 export const Route = createFileRoute("/_authenticated/notes")({
   beforeLoad: async ({ context }) => {
@@ -14,12 +12,13 @@ export const Route = createFileRoute("/_authenticated/notes")({
   search: {
     middlewares: [stripSearchParams(DEFAULT_NOTES_SEARCH)],
   },
-  validateSearch: schema,
+  validateSearch: notesSearchSchema,
   loaderDeps: ({ search }) => search,
   loader: ({ context, deps: { pagination, filter } }) => {
     return context.queryClient.ensureQueryData(
       offsetNotesQueryOptions(pagination, filter),
     );
   },
-  component: () => <NotesLayout />,
+  errorComponent: AccountNotFound,
+  component: NotesLayout,
 });

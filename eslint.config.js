@@ -31,4 +31,10 @@ export default defineConfig([
       ],
     },
   },
+  {
+    files: ["src/app/routes/**/*.tsx"],
+    rules: {
+      "react-refresh/only-export-components": "off",
+    },
+  },
 ]);

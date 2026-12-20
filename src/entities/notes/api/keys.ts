@@ -8,6 +8,7 @@ import type {
 export const notesKeys = {
   all: ['notes'] as const,
   lists: () => [...notesKeys.all, 'list'] as const,
+  allList: () => [...notesKeys.lists(), 'all'] as const,
   offsetList: (filters: NotesFilters, pagination: OffsetPageRequest) =>
     [...notesKeys.lists(), filters, pagination] as const,
   cursorList: (filters: NotesFilters, pagination: CursorPageRequest) =>

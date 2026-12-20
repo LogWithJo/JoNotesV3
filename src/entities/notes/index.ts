@@ -1,4 +1,5 @@
 export { offsetNotesQueryOptions, useInfiniteNotes } from "./api/use-notes";
+export { allNotesQueryOptions } from "./api/all-notes";
 export { notesKeys } from "./api/keys";
 export {
   noteSchema,

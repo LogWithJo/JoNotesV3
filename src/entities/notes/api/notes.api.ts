@@ -3,12 +3,18 @@ import {
   cursorNotesSchema,
   cursorPageRequestSchema,
   notesFilterSchema,
+  notesSchemaArray,
   offsetNotesSchema,
   offsetPageRequestSchema,
   type CursorPageRequest,
   type NotesFilters,
   type OffsetPageRequest,
 } from '../model/notes.schema';
+
+export async function fetchNotesAll(signal: AbortSignal) {
+  const response = await apiClient.get("/notes", { signal });
+  return parseWithSchema(notesSchemaArray, response.data);
+}
 
 export async function fetchNotesOffset(
   signal: AbortSignal,

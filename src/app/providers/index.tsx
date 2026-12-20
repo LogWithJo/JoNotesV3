@@ -10,7 +10,7 @@ import { ToastProvider } from '../../shared/ui/toast';
 function AppProvider() {
   useEffect(() => { registerAuthFailureHandler(() => { queryClient.clear(); void router.navigate({ to: '/login', replace: true }); }); }, []);
   return (
-    <AppErrorBoundary><ToastProvider><QueryClientProvider client={queryClient}><RouterProvider router={router} /></QueryClientProvider></ToastProvider></AppErrorBoundary>
+    <AppErrorBoundary router={router}><ToastProvider><QueryClientProvider client={queryClient}><RouterProvider router={router} /></QueryClientProvider></ToastProvider></AppErrorBoundary>
   );
 }
 

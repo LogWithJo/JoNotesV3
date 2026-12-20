@@ -3,10 +3,7 @@ import PaginationControls from "./pagination-controls";
 
 function Pagination() {
   return (
-    <>
-      <LimitSelect />
-      <PaginationControls />
-    </>
+    <div className="notes-pagination"><LimitSelect /><PaginationControls /></div>
   );
 }
 

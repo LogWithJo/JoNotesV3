@@ -4,14 +4,7 @@ import FilterSlice from "./header/filter-slice";
 import NotesComp from "./notes/notes-comp";
 
 function NotesPage() {
-  return (
-    <>
-      <NotesSearchBar />
-      <FilterSlice />
-      <NotesComp />
-      <Pagination />
-    </>
-  );
+  return <div className="notes-workspace"><div className="notes-toolbar"><NotesSearchBar /><FilterSlice /></div><NotesComp /><Pagination /></div>;
 }
 
 export default NotesPage;

@@ -5,6 +5,17 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>jonotesv3</title>
+    <script>
+      try {
+        const raw = localStorage.getItem("theme-storage");
+        const theme = raw ? JSON.parse(raw).state?.theme : "system";
+        const isDark =
+          theme === "dark" ||
+          (theme === "system" &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.classList.toggle("dark", isDark);
+      } catch {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

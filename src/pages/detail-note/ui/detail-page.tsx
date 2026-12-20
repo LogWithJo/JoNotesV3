@@ -4,6 +4,10 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { getNoteOptions } from "../../../features/get-note";
 import { useEditNote } from "../../../features/edit-note";
 import { useDeleteNote } from "../../../features/delete-note";
+import { LoadingOverlay } from "../../../shared/ui/loading-overlay";
+
+/* The form state intentionally mirrors the asynchronously loaded note. */
+/* eslint-disable react-hooks/set-state-in-effect */
 
 function DetailNotePage() {
   const navigate = useNavigate();
@@ -17,6 +21,7 @@ function DetailNotePage() {
   const [content, setContent] = useState("");
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [message, setMessage] = useState("");
+  const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
 
   useEffect(() => {
     if (!noteQuery.data) return;
@@ -52,7 +57,7 @@ function DetailNotePage() {
     }
   };
 
-  if (noteQuery.isLoading) return <p>Loading note...</p>;
+  if (noteQuery.isLoading) return <LoadingOverlay label="Loading note…" />;
   if (noteQuery.isError || !noteQuery.data)
     return <p>Could not load the note.</p>;
 
@@ -73,10 +78,10 @@ function DetailNotePage() {
           <div>
             <button
               type="button"
-              onClick={removeNote}
+              onClick={() => setIsDeleteConfirmOpen(true)}
               disabled={deleteNote.isPending}
             >
-              {deleteNote.isPending ? "Deleting..." : "Delete note"}
+              Delete note
             </button>
           </div>
         )}
@@ -116,6 +121,16 @@ function DetailNotePage() {
         <p>Edited at: {noteQuery.data.updatedAt.toLocaleString()}</p>
         <p>{noteQuery.data.isPin ? "Pinned" : "Not pinned"}</p>
       </aside>
+      {isDeleteConfirmOpen && (
+        <div role="dialog" aria-modal="true" aria-labelledby="delete-note-title">
+          <h2 id="delete-note-title">Delete this note?</h2>
+          <p>This action cannot be undone.</p>
+          <button type="button" onClick={() => setIsDeleteConfirmOpen(false)} disabled={deleteNote.isPending}>Cancel</button>
+          <button type="button" onClick={removeNote} disabled={deleteNote.isPending}>
+            {deleteNote.isPending ? "Deleting…" : "Delete note"}
+          </button>
+        </div>
+      )}
     </div>
   );
 }

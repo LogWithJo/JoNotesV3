@@ -7,6 +7,7 @@ export const addNoteInputSchema = z.object({
   category: z
     .string({ error: 'Category is required' })
     .min(1, 'Category cannot be empty'),
+  content: z.string().default(''),
 });
 
 export type AddNoteInput = z.infer<typeof addNoteInputSchema>;

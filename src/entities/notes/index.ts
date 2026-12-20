@@ -18,4 +18,6 @@ export {
   type CursorCache,
   type OffsetPageRequest,
   type CursorPageRequest,
+  type SortOptions,
 } from "./model/notes.schema";
+export { getCategoryCounts, type CategoryCount } from "./lib/get-unique-categories";

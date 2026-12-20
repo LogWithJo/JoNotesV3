@@ -2,7 +2,7 @@ import z from "zod";
 import {
   notesFilterSchema,
   offsetPageRequestSchema,
-} from "../../../entities/notes/model/notes.schema";
+} from "../../../entities/notes";
 
 export const DEFAULT_NOTES_SEARCH = {
   pagination: {
@@ -16,7 +16,7 @@ export const DEFAULT_NOTES_SEARCH = {
   },
 } as const;
 
-export const schema = z.object({
+export const notesSearchSchema = z.object({
   pagination: offsetPageRequestSchema.default(DEFAULT_NOTES_SEARCH.pagination),
   filter: notesFilterSchema.default(DEFAULT_NOTES_SEARCH.filter),
 });

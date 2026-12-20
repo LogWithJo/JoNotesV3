@@ -8,16 +8,25 @@ function PaginationControls() {
   const { data } = useSuspenseQuery(
     offsetNotesQueryOptions(pagination, filter),
   );
-  const pageNumbers = getPageNumbers(data.page, data.totalPages);
+
+  const { page, totalPages } = data;
+  const hasPages = totalPages > 0;
+  const canGoBack = hasPages && page > 1;
+  const canGoNext = hasPages && page < totalPages;
+
+  if (!hasPages) return null;
+
+  const pageNumbers = getPageNumbers(page, totalPages);
+
   return (
-    <nav>
+    <nav aria-label="Pagination">
       <Link
         to="/notes"
-        disabled={data.page <= 1}
-        aria-disabled={data.page <= 1}
+        disabled={!canGoBack}
+        aria-disabled={!canGoBack}
         search={(prev) => ({
           ...prev,
-          pagination: { ...prev.pagination, page: data.page - 1 },
+          pagination: { ...prev.pagination, page: page - 1 },
         })}
       >
         Back
@@ -28,13 +37,13 @@ function PaginationControls() {
           <span aria-hidden key={`ellipsis-${idx}`}>
             ...
           </span>
-        ) : num === data.page ? (
+        ) : num === page ? (
           <span key={num} aria-current="page">
             {num}
           </span>
         ) : (
           <Link
-            to="."
+            to="/notes"
             key={num}
             search={(prev) => ({
               ...prev,
@@ -48,11 +57,11 @@ function PaginationControls() {
 
       <Link
         to="/notes"
-        disabled={data.page >= data.totalPages}
-        aria-disabled={data.page >= data.totalPages}
+        disabled={!canGoNext}
+        aria-disabled={!canGoNext}
         search={(prev) => ({
           ...prev,
-          pagination: { ...prev.pagination, page: data.page + 1 },
+          pagination: { ...prev.pagination, page: page + 1 },
         })}
       >
         Next

@@ -1,6 +1,6 @@
 import { useNavigate, useSearch } from "@tanstack/react-router";
 import * as Select from "@radix-ui/react-select";
-import type { SortOptions } from "../../../../entities/notes/model/notes.schema";
+import type { SortOptions } from "../../../../entities/notes";
 
 function FilterSlice() {
   const { filter } = useSearch({ from: "/_authenticated/notes" });

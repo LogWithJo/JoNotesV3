@@ -27,6 +27,10 @@ function NotesSearchBar() {
     });
   }, [debounceQuery, filter.search, navigate]);
 
+  useEffect(() => {
+    setSearch(filter.search ?? "");
+  }, [filter.search]);
+
   return (
     <input
       type="search"

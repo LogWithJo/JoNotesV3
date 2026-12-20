@@ -1,5 +1,9 @@
 import { useQueryClient, useMutation } from "@tanstack/react-query";
-import { type NoteId, notesKeys, type Note } from "../../../entities/notes";
+import {
+  type NoteId,
+  notesKeys,
+  type OffsetNotes,
+} from "../../../entities/notes";
 import { togglePin } from "./toggle-pin.api";
 
 export const useTogglePin = () => {
@@ -11,16 +15,22 @@ export const useTogglePin = () => {
     onMutate: async (noteId) => {
       await queryClient.cancelQueries({ queryKey: notesKeys.lists() });
 
-      const snapshots = queryClient.getQueriesData<Note[]>({
+      const snapshots = queryClient.getQueriesData<OffsetNotes>({
         queryKey: notesKeys.lists(),
       });
 
-      queryClient.setQueriesData<Note[]>(
+      queryClient.setQueriesData<OffsetNotes>(
         { queryKey: notesKeys.lists() },
-        (old) =>
-          old?.map((note) =>
-            note.id === noteId ? { ...note, isPin: !note.isPin } : note,
-          ),
+        (old) => {
+          if (!old) return old;
+
+          return {
+            ...old,
+            items: old.items.map((note) =>
+              note.id === noteId ? { ...note, isPin: !note.isPin } : note,
+            ),
+          };
+        },
       );
 
       return { snapshots };

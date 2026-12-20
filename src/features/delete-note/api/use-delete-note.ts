@@ -1,5 +1,9 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { notesKeys, type Note } from "../../../entities/notes";
+import {
+  notesKeys,
+  type Note,
+  type OffsetNotes,
+} from "../../../entities/notes";
 import { deleteNote } from "./delete-note.api";
 
 export const useDeleteNote = () => {
@@ -11,13 +15,21 @@ export const useDeleteNote = () => {
     onMutate: async (noteId: Note["id"]) => {
       await queryClient.cancelQueries({ queryKey: notesKeys.lists() });
 
-      const snapshots = queryClient.getQueriesData<Note[]>({
+      const snapshots = queryClient.getQueriesData<OffsetNotes>({
         queryKey: notesKeys.lists(),
       });
 
-      queryClient.setQueriesData<Note[]>(
+      queryClient.setQueriesData<OffsetNotes>(
         { queryKey: notesKeys.lists() },
-        (old) => old?.filter((note) => note.id !== noteId),
+        (old) => {
+          if (!old) return old;
+
+          return {
+            ...old,
+            items: old.items.filter((note) => note.id !== noteId),
+            total: Math.max(0, old.total - 1),
+          };
+        },
       );
 
       return { snapshots };

@@ -73,6 +73,18 @@ export const cursorPageRequestSchema = z.object({
   limit: z.coerce.number().int().min(1).max(50).default(10),
 });
 
+export const addNoteInputSchema = z.object({
+  title: z
+    .string({ error: "Title is required" })
+    .trim()
+    .min(1, "Title cannot be empty"),
+  category: z
+    .string({ error: "Category is required" })
+    .trim()
+    .min(1, "Category cannot be empty"),
+  content: z.string().default(""),
+});
+
 export type OffsetNotes = z.infer<typeof offsetNotesSchema>;
 export type CursorCache = z.infer<typeof cursorCacheSchema>;
 export type CursorNotes = z.infer<typeof cursorNotesSchema>;

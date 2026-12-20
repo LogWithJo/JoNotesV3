@@ -6,21 +6,21 @@ function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");
-  const { mutate } = useLogin();
   const navigate = useNavigate();
+  const login = useLogin();
+  const [error, setError] = useState("");
 
-  function handleSubmit(e: FormEvent) {
+  async function handleSubmit(e: FormEvent) {
     e.preventDefault();
-    mutate(
-      { email, password, name },
-      {
-        onSuccess: () => {
-          navigate({ to: "/notes" });
-        },
-      },
-    );
-  }
+    setError("");
 
+    try {
+      await login.mutateAsync({ email, password, name });
+      await navigate({ to: "/notes" });
+    } catch {
+      setError("Could not sign in. Please check your credentials.");
+    }
+  }
   return (
     <form onSubmit={handleSubmit}>
       <input
@@ -41,7 +41,11 @@ function Login() {
         value={password}
         onChange={(e) => setPassword(e.target.value)}
       />
-      <button type="submit">submit</button>
+      <button type="submit" disabled={login.isPending}>
+        {login.isPending ? "Signing in..." : "submit"}
+      </button>
+
+      {error && <p role="alert">{error}</p>}
     </form>
   );
 }

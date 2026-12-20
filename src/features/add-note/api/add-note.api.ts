@@ -1,5 +1,5 @@
 import { noteSchema } from '../../../entities/notes';
-import { apiClient } from '../../../shared/api';
+import { apiClient, parseWithSchema } from '../../../shared/api';
 import {
   addNoteInputSchema,
   type AddNoteInput,
@@ -11,5 +11,5 @@ export async function addNote(noteInput: AddNoteInput) {
     throw new Error(`Invalid note input: ${parsedNoteInput.error.message}`);
   }
   const response = await apiClient.post('/notes', parsedNoteInput.data);
-  return noteSchema.parse(response.data);
+  return parseWithSchema(noteSchema, response.data);
 }

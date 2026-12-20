@@ -1,4 +1,4 @@
-import { apiClient } from '../../../shared/api';
+import { apiClient, parseWithSchema } from '../../../shared/api';
 import {
   loginResponseSchema,
   loginSchema,
@@ -11,5 +11,5 @@ export async function continueAuth(loginInput: LoginInput) {
     throw new Error(`Invalid login input: ${parsedLoginInput.error.message}`);
   }
   const response = await apiClient.post('/auth/continue', parsedLoginInput.data);
-  return loginResponseSchema.parse(response.data);
+  return parseWithSchema(loginResponseSchema, response.data);
 }

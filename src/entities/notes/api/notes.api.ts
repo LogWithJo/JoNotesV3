@@ -1,4 +1,4 @@
-import { apiClient } from '../../../shared/api';
+import { apiClient, parseWithSchema } from '../../../shared/api';
 import {
   cursorNotesSchema,
   cursorPageRequestSchema,
@@ -25,7 +25,7 @@ export async function fetchNotesOffset(
     `/notes?page=${pagination.page}&limit=${pagination.limit}`,
     { signal, params: filterPayload },
   );
-  return offsetNotesSchema.parse(response.data);
+  return parseWithSchema(offsetNotesSchema, response.data);
 }
 
 export async function fetchNotesCursor(
@@ -46,5 +46,5 @@ export async function fetchNotesCursor(
       ...filterPayload,
     },
   });
-  return cursorNotesSchema.parse(response.data);
+  return parseWithSchema(cursorNotesSchema, response.data);
 }

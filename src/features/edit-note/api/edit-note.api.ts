@@ -1,5 +1,5 @@
 import { noteIdSchema, noteSchema } from '../../../entities/notes';
-import { apiClient } from '../../../shared/api';
+import { apiClient, parseWithSchema } from '../../../shared/api';
 import {
   editNoteInputSchema,
   type EditNoteParams,
@@ -15,5 +15,5 @@ export async function editNote({ noteChanges, noteId }: EditNoteParams) {
     `/notes/${parsedNoteId.data}`,
     parsedNoteChanges.data,
   );
-  return noteSchema.parse(response.data);
+  return parseWithSchema(noteSchema, response.data);
 }

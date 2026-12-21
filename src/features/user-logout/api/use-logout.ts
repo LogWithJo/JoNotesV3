@@ -7,7 +7,7 @@ export const useLogout = () => {
   return useMutation({
     mutationFn: logout,
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: authKeys.me });
+      queryClient.removeQueries({ queryKey: authKeys.me });
     },
   });
 };

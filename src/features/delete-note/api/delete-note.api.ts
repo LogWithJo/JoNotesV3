@@ -6,6 +6,8 @@ export async function deleteNote(noteId: NoteId) {
   if (!parsedNoteId.success) {
     throw new Error(`Invalid note ID: ${parsedNoteId.error.message}`);
   }
-  const response = await apiClient.delete(`/notes/${parsedNoteId.data}`);
+  const response = await apiClient.delete('/notes', {
+    params: { id: parsedNoteId.data },
+  });
   return response;
 }

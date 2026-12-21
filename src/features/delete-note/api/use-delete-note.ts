@@ -22,7 +22,7 @@ export const useDeleteNote = () => {
       queryClient.setQueriesData<OffsetNotes>(
         { queryKey: notesKeys.lists() },
         (old) => {
-          if (!old) return old;
+          if (!old || !Array.isArray(old.items)) return old;
 
           return {
             ...old,

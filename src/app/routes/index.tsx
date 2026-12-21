@@ -1,11 +1,10 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { getMeOptions } from "../../entities/user";
 
 export const Route = createFileRoute("/")({
   loader: async ({ context }) => {
     try {
-      const user = void context.queryClient.ensureQueryData(getMeOptions());
-      return user;
+      return await context.queryClient.ensureQueryData(getMeOptions());
     } catch {
       return null;
     }
@@ -14,11 +13,5 @@ export const Route = createFileRoute("/")({
 });
 
 function LandingPage() {
-  const user = Route.useLoaderData();
-  return (
-    <>
-      <div>landing</div>
-      <Link to={user ? `/notes` : `/login`}>go to notes</Link>
-    </>
-  );
+  return <div></div>;
 }

@@ -1,20 +1,74 @@
+import { useEffect, useRef, useState } from "react";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { Link, useSearch } from "@tanstack/react-router";
-import { offsetNotesQueryOptions } from "../../../../entities/notes";
+import { useSearch } from "@tanstack/react-router";
+import { offsetNotesQueryOptions, type Note } from "../../../../entities/notes";
 import { sortNotes } from "../../lib/sort-notes";
+import { getCategoryColor } from "../../../../entities/notes";
+import { useTogglePin } from "../../../../features/toggle-pin";
+import { useDeleteNote } from "../../../../features/delete-note";
+import { useEditNote } from "../../../../features/edit-note";
 
-function NoteCard({ note }: { note: { id: number; title: string; category: string; content: string; isPin: boolean; updatedAt: Date } }) {
-  return <Link to="/notes/$id" params={{ id: note.id.toString() }} className="note-card group"><div className="mb-3 flex items-start justify-between gap-3"><span className="note-category">{note.category}</span>{note.isPin && <span className="text-[#A86400]" title="Pinned">◆</span>}</div><h3 className="note-card-title group-hover:text-[#3249D6]">{note.title}</h3><p className="note-card-excerpt">{note.content || "No content yet."}</p><div className="mt-auto pt-4 text-xs text-[#5A6479]">Updated {note.updatedAt.toLocaleDateString()}</div></Link>;
+function NoteCard({ note }: { note: Note }) {
+  const categoryColor = getCategoryColor(note.category);
+  const [open, setOpen] = useState(false);
+  const [renameOpen, setRenameOpen] = useState(false);
+  const [rename, setRename] = useState(note.title);
+  const ref = useRef<HTMLDivElement>(null);
+  const pin = useTogglePin();
+  const remove = useDeleteNote();
+  const edit = useEditNote();
+  useEffect(() => {
+    if (!open) return;
+    const close = (event: MouseEvent | KeyboardEvent) => {
+      if (event instanceof KeyboardEvent) {
+        if (event.key === "Escape") setOpen(false);
+        if (event.key.toLowerCase() === "p") void pin.mutateAsync(note.id);
+        if (
+          event.key.toLowerCase() === "d" &&
+          window.confirm("Delete this note?")
+        )
+          void remove.mutateAsync(note.id);
+      }
+      if (
+        event instanceof MouseEvent &&
+        ref.current &&
+        !ref.current.contains(event.target as Node)
+      )
+        setOpen(false);
+    };
+    document.addEventListener("mousedown", close);
+    document.addEventListener("keydown", close);
+    return () => {
+      document.removeEventListener("mousedown", close);
+      document.removeEventListener("keydown", close);
+    };
+  }, [open, note.id, pin, remove]);
+  const saveRename = async () => {
+    if (!rename.trim()) return;
+    await edit.mutateAsync({
+      noteId: note.id,
+      noteChanges: {
+        title: rename.trim(),
+        category: note.category,
+        content: note.content,
+      },
+    });
+    setRenameOpen(false);
+    setOpen(false);
+  };
+  return <div></div>;
 }
 
 function NotesComp() {
   const { pagination, filter } = useSearch({ from: "/_authenticated/notes" });
-  const { data } = useSuspenseQuery(offsetNotesQueryOptions(pagination, filter));
+  const { data } = useSuspenseQuery(
+    offsetNotesQueryOptions(pagination, filter),
+  );
   const { pinned, unpinned } = sortNotes(data.items, filter);
   const notes = [...pinned, ...unpinned];
   const title = filter.category || "All notes";
 
-  return <section className="mt-8"><div className="mb-6 flex items-end justify-between gap-4"><div><h1 className="notes-title">{title}</h1><p className="mt-1 text-sm text-[#5A6479]">{data.total} {data.total === 1 ? "note" : "notes"}</p></div><Link to="/notes/new" className="hidden min-h-10 items-center rounded-lg bg-[#3249D6] px-4 text-sm font-semibold text-white hover:bg-[#2639B3] sm:inline-flex">＋ New note</Link></div>{notes.length === 0 ? <div className="rounded-xl border border-dashed border-[#B5BFD1] bg-white px-6 py-16 text-center"><div className="mx-auto mb-3 grid h-12 w-12 place-items-center rounded-full bg-[#E9EDF4] text-xl">✎</div><h2 className="text-lg font-semibold text-[#1A2133]">{filter.search ? `No notes match “${filter.search}”` : "No notes yet"}</h2><p className="mt-2 text-sm text-[#5A6479]">{filter.search ? "Try another search or clear the filter." : "Create your first note to start building your workspace."}</p>{!filter.search && <Link to="/notes/new" className="mt-5 inline-flex min-h-10 items-center rounded-lg bg-[#3249D6] px-4 text-sm font-semibold text-white hover:bg-[#2639B3]">Create note</Link>}</div> : <>{pinned.length > 0 && <div className="mb-8"><div className="mb-3 flex items-center gap-2"><h2 className="section-label">Pinned</h2><span className="text-xs text-[#5A6479]">{pinned.length}</span></div><div className="notes-grid">{pinned.map((note) => <NoteCard key={note.id} note={note} />)}</div></div>}<div><h2 className="section-label mb-3">{pinned.length > 0 ? "Others" : "Notes"}</h2><div className="notes-grid">{unpinned.map((note) => <NoteCard key={note.id} note={note} />)}</div></div></>}</section>;
+  return <section></section>;
 }
 
 export default NotesComp;

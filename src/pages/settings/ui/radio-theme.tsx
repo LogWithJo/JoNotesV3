@@ -1,26 +1,20 @@
+import { useTheme } from "../../../shared/lib/theme/use-theme";
+
+const options = [
+  {
+    value: "light" as const,
+    label: "Light",
+    description: "Bright and focused",
+  },
+  {
+    value: "system" as const,
+    label: "System",
+    description: "Follow your device",
+  },
+  { value: "dark" as const, label: "Dark", description: "Easy on the eyes" },
+];
+
 export function ThemeRadioGroup() {
-  return <div>4</div>;
-
-  // return (
-  //   <div>
-  //     <label>Theme</label>
-
-  //     <RadioGroup.Root
-  //       value={theme}
-  //       onValueChange={(value) =>
-  //         setTheme(value as "light" | "dark" | "system")
-  //       }
-  //     >
-  //       {THEME_OPTIONS.map((option) => (
-  //         <RadioGroup.Item key={option.value} value={option.value}>
-  //           <div>
-  //             <RadioGroup.Indicator />
-  //           </div>
-
-  //           <span>{option.label}</span>
-  //         </RadioGroup.Item>
-  //       ))}
-  //     </RadioGroup.Root>
-  //   </div>
-  // );
+  const { theme, setTheme } = useTheme();
+  return <div></div>;
 }

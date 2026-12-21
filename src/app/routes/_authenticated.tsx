@@ -1,5 +1,6 @@
 import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
 import { getMeOptions } from "../../entities/user";
+import { Sidebar } from "../../widgets/sidebar";
 
 export const Route = createFileRoute("/_authenticated")({
   beforeLoad: async ({ context }) => {
@@ -12,5 +13,12 @@ export const Route = createFileRoute("/_authenticated")({
     }
   },
 
-  component: () => <Outlet />,
+  component: () => (
+    <div>
+      <Sidebar />
+      <main>
+        <Outlet />
+      </main>
+    </div>
+  ),
 });

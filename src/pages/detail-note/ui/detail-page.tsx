@@ -4,6 +4,7 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { getNoteOptions } from "../../../features/get-note";
 import { useEditNote } from "../../../features/edit-note";
 import { useDeleteNote } from "../../../features/delete-note";
+import { useTogglePin } from "../../../features/toggle-pin";
 import { LoadingOverlay } from "../../../shared/ui/loading-overlay";
 
 /* The form state intentionally mirrors the asynchronously loaded note. */
@@ -16,18 +17,62 @@ function DetailNotePage() {
   const noteQuery = useSuspenseQuery(getNoteOptions(noteId));
   const editNote = useEditNote();
   const deleteNote = useDeleteNote();
+  const togglePin = useTogglePin();
   const [title, setTitle] = useState("");
   const [category, setCategory] = useState("");
   const [content, setContent] = useState("");
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isPinned, setIsPinned] = useState(false);
   const [message, setMessage] = useState("");
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const [isCategoryOpen, setIsCategoryOpen] = useState(false);
+
+  useEffect(() => {
+    if (!isCategoryOpen) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setIsCategoryOpen(false);
+    };
+    document.addEventListener("keydown", closeOnEscape);
+    return () => document.removeEventListener("keydown", closeOnEscape);
+  }, [isCategoryOpen]);
+
+  useEffect(() => {
+    if (!isDeleteConfirmOpen) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && !deleteNote.isPending)
+        setIsDeleteConfirmOpen(false);
+    };
+    document.addEventListener("keydown", closeOnEscape);
+    return () => document.removeEventListener("keydown", closeOnEscape);
+  }, [isDeleteConfirmOpen, deleteNote.isPending]);
+
+  useEffect(() => {
+    if (!isSidebarOpen) return;
+    const close = (event: MouseEvent | KeyboardEvent) => {
+      if (event instanceof KeyboardEvent && event.key === "Escape")
+        setIsSidebarOpen(false);
+      if (
+        event instanceof MouseEvent &&
+        !(event.target as HTMLElement).closest(
+          ".detail-sidebar, .detail-mobile-options",
+        )
+      )
+        setIsSidebarOpen(false);
+    };
+    document.addEventListener("mousedown", close);
+    document.addEventListener("keydown", close);
+    return () => {
+      document.removeEventListener("mousedown", close);
+      document.removeEventListener("keydown", close);
+    };
+  }, [isSidebarOpen]);
 
   useEffect(() => {
     if (!noteQuery.data) return;
     setTitle(noteQuery.data.title);
     setCategory(noteQuery.data.category);
     setContent(noteQuery.data.content);
+    setIsPinned(noteQuery.data.isPin);
   }, [noteQuery.data]);
 
   const saveNote = async () => {
@@ -42,6 +87,7 @@ function DetailNotePage() {
         },
       });
       setMessage("Saved");
+      await navigate({ to: "/notes" });
     } catch {
       setMessage("Could not save the note");
     }
@@ -51,88 +97,43 @@ function DetailNotePage() {
     setMessage("");
     try {
       await deleteNote.mutateAsync(noteId);
+      setIsDeleteConfirmOpen(false);
       await navigate({ to: "/notes" });
     } catch {
       setMessage("Could not delete the note");
     }
   };
 
+  const handleTogglePin = async () => {
+    if (togglePin.isPending) return;
+    const previous = isPinned;
+    setIsPinned(!previous);
+    try {
+      const updated = await togglePin.mutateAsync(noteId);
+      setIsPinned(updated.isPin);
+    } catch {
+      setIsPinned(previous);
+      setMessage("Could not update pin status");
+    }
+  };
+
+  const isDirty =
+    title !== noteQuery.data?.title ||
+    category !== noteQuery.data?.category ||
+    content !== noteQuery.data?.content;
+  const returnHome = () => {
+    if (
+      !isDirty ||
+      window.confirm("You have unsaved changes. Leave without saving?")
+    )
+      void navigate({ to: "/notes" });
+  };
+
   if (noteQuery.isLoading) return <LoadingOverlay label="Loading note…" />;
   if (noteQuery.isError || !noteQuery.data)
     return <p>Could not load the note.</p>;
 
-  return (
-    <div>
-      {/* Header */}
-      <header>
-        <button type="button" onClick={() => navigate({ to: "/notes" })}>
-          Return to home
-        </button>
-        <button type="button" onClick={saveNote} disabled={editNote.isPending}>
-          {editNote.isPending ? "Saving..." : "Save"}
-        </button>
-        <button type="button" onClick={() => setIsMenuOpen((open) => !open)}>
-          Options
-        </button>
-        {isMenuOpen && (
-          <div>
-            <button
-              type="button"
-              onClick={() => setIsDeleteConfirmOpen(true)}
-              disabled={deleteNote.isPending}
-            >
-              Delete note
-            </button>
-          </div>
-        )}
-        {message && <span>{message}</span>}
-      </header>
-      {/* Content */}
-      <main>
-        <label>
-          Title
-          <input
-            value={title}
-            onChange={(event) => setTitle(event.target.value)}
-          />
-        </label>
-        <label>
-          Content
-          <textarea
-            value={content}
-            onChange={(event) => setContent(event.target.value)}
-          />
-        </label>
-      </main>
-      {/* Sidbar */}
-      <aside>
-        <label>
-          Category
-          <select
-            value={category}
-            onChange={(event) => setCategory(event.target.value)}
-          >
-            <option value="Work">Work</option>
-            <option value="Home">Home</option>
-            <option value="Ideas">Ideas</option>
-          </select>
-        </label>
-        <p>Created at: {noteQuery.data.createdAt.toLocaleString()}</p>
-        <p>Edited at: {noteQuery.data.updatedAt.toLocaleString()}</p>
-        <p>{noteQuery.data.isPin ? "Pinned" : "Not pinned"}</p>
-      </aside>
-      {isDeleteConfirmOpen && (
-        <div role="dialog" aria-modal="true" aria-labelledby="delete-note-title">
-          <h2 id="delete-note-title">Delete this note?</h2>
-          <p>This action cannot be undone.</p>
-          <button type="button" onClick={() => setIsDeleteConfirmOpen(false)} disabled={deleteNote.isPending}>Cancel</button>
-          <button type="button" onClick={removeNote} disabled={deleteNote.isPending}>
-            {deleteNote.isPending ? "Deleting…" : "Delete note"}
-          </button>
-        </div>
-      )}
-    </div>
-  );
+  return <div></div>;
 }
 
 export default DetailNotePage;
